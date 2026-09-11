@@ -1,0 +1,7 @@
+{
+  "project_name": "NL2SQL Hospital MySQL Rule-Based Routing",
+  "language": "vi",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "artifact_dir_offline": "artifacts_offline",
+  "artifact_dir_online": "artifacts_online"
+}

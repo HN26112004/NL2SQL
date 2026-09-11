@@ -1,0 +1,23 @@
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Python cache/build output
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Online runtime artifacts: có thể chứa câu hỏi, prompt, SQL, user_context, result dữ liệu bệnh viện
+artifacts_online/*
+!artifacts_online/.gitkeep
+
+# Local logs and editor/OS files
+*.log
+.DS_Store
+.vscode/
+.idea/

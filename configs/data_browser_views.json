@@ -1,0 +1,187 @@
+{
+  "note": "Màn dữ liệu nghiệp vụ read-only theo vai trò. SQL chỉ là truy vấn SELECT cấu hình sẵn; trước khi chạy vẫn qua ensure_select_only và enforce_sql_access.",
+  "roles": {
+    "doctor": [
+      "disease_catalog"
+    ],
+    "front_desk": [
+      "front_patients",
+      "front_appointments",
+      "front_invoices",
+      "front_payments",
+      "front_insurance",
+      "disease_catalog"
+    ],
+    "nurse": [
+      "nurse_appointments",
+      "nurse_vitals",
+      "nurse_exams",
+      "nurse_diagnoses",
+      "disease_catalog"
+    ],
+    "lab_staff": [
+      "lab_orders",
+      "lab_results",
+      "lab_services",
+      "disease_catalog"
+    ],
+    "pharmacist": [
+      "drug_catalog",
+      "low_stock_drugs",
+      "pharmacist_prescriptions",
+      "pharmacist_prescription_details",
+      "disease_catalog"
+    ]
+  },
+  "aliases": {
+    "receptionist": "front_desk",
+    "cashier": "front_desk"
+  },
+  "views": {
+    "disease_catalog": {
+      "label": "Danh mục bệnh",
+      "description": "Danh mục bệnh chuẩn hóa theo mã ICD10 và nhóm bệnh.",
+      "sql": "SELECT ma_benh, ma_icd10, ten_benh, nhom_benh, mo_ta, trang_thai FROM danh_muc_benh ORDER BY nhom_benh, ma_icd10"
+    },
+    "doctor_appointments": {
+      "label": "Lịch khám của tôi",
+      "description": "Lịch hẹn gắn với bác sĩ đăng nhập.",
+      "sql": "SELECT lhk.ma_lich_hen, lhk.ngay_gio_hen, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, pk.ten_phong_kham, lhk.ly_do_kham, lhk.trang_thai FROM lich_hen_kham AS lhk JOIN benh_nhan AS bn ON bn.ma_benh_nhan = lhk.ma_benh_nhan JOIN phong_kham AS pk ON pk.ma_phong_kham = lhk.ma_phong_kham ORDER BY lhk.ngay_gio_hen DESC"
+    },
+    "doctor_patients": {
+      "label": "Bệnh nhân tôi phụ trách",
+      "description": "Bệnh nhân có phiếu khám với bác sĩ đăng nhập.",
+      "sql": "SELECT DISTINCT bn.ma_benh_nhan, bn.ho_ten, bn.gioi_tinh, bn.ngay_sinh, bn.so_dien_thoai, bn.tinh_thanh, pk.ngay_gio_kham FROM phieu_kham AS pk JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan ORDER BY pk.ngay_gio_kham DESC"
+    },
+    "doctor_diagnoses": {
+      "label": "Chẩn đoán liên quan",
+      "description": "Chẩn đoán của các phiếu khám thuộc bác sĩ đăng nhập.",
+      "sql": "SELECT pk.ma_phieu_kham, pk.ngay_gio_kham, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, cd.ma_icd10, cd.ten_chan_doan, dmb.nhom_benh, cd.muc_do FROM phieu_kham AS pk JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan JOIN chan_doan AS cd ON cd.ma_phieu_kham = pk.ma_phieu_kham LEFT JOIN danh_muc_benh AS dmb ON dmb.ma_icd10 = cd.ma_icd10 ORDER BY pk.ngay_gio_kham DESC"
+    },
+    "doctor_lab_results": {
+      "label": "Kết quả xét nghiệm",
+      "description": "Kết quả xét nghiệm của phiếu khám thuộc bác sĩ đăng nhập.",
+      "sql": "SELECT pk.ma_phieu_kham, pk.ngay_gio_kham, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, dv.ten_dich_vu, kq.ten_chi_so, kq.gia_tri, kq.don_vi, kq.nhan_xet, kq.thoi_diem_co_ket_qua FROM phieu_kham AS pk JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan JOIN chi_dinh_dich_vu AS cdv ON cdv.ma_phieu_kham = pk.ma_phieu_kham JOIN dich_vu_y_te AS dv ON dv.ma_dich_vu = cdv.ma_dich_vu JOIN ket_qua_xet_nghiem AS kq ON kq.ma_chi_dinh = cdv.ma_chi_dinh ORDER BY kq.thoi_diem_co_ket_qua DESC"
+    },
+    "doctor_prescriptions": {
+      "label": "Đơn thuốc tôi kê",
+      "description": "Đơn thuốc do bác sĩ đăng nhập kê.",
+      "sql": "SELECT dt.ma_don_thuoc, dt.ngay_ke_don, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, dt.loi_dan, dt.trang_thai FROM don_thuoc AS dt JOIN phieu_kham AS pk ON pk.ma_phieu_kham = dt.ma_phieu_kham JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan ORDER BY dt.ngay_ke_don DESC"
+    },
+    "front_patients": {
+      "label": "Danh sách bệnh nhân",
+      "description": "Hồ sơ hành chính bệnh nhân.",
+      "sql": "SELECT ma_benh_nhan, ho_ten, gioi_tinh, ngay_sinh, so_dien_thoai, email, tinh_thanh, phuong_xa, trang_thai FROM benh_nhan ORDER BY ma_benh_nhan DESC"
+    },
+    "front_appointments": {
+      "label": "Lịch hẹn",
+      "description": "Lịch hẹn khám và thông tin bác sĩ/phòng khám.",
+      "sql": "SELECT lhk.ma_lich_hen, lhk.ngay_gio_hen, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, bs.ho_ten AS ten_bac_si, pk.ten_phong_kham, lhk.trang_thai FROM lich_hen_kham AS lhk JOIN benh_nhan AS bn ON bn.ma_benh_nhan = lhk.ma_benh_nhan JOIN bac_si AS bs ON bs.ma_bac_si = lhk.ma_bac_si JOIN phong_kham AS pk ON pk.ma_phong_kham = lhk.ma_phong_kham ORDER BY lhk.ngay_gio_hen DESC"
+    },
+    "front_invoices": {
+      "label": "Hóa đơn",
+      "description": "Hóa đơn, bảo hiểm và trạng thái thanh toán.",
+      "sql": "SELECT hd.ma_hoa_don, hd.ngay_lap_hoa_don, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, hd.tong_tien, hd.tien_benh_nhan_phai_tra, hd.tien_benh_nhan_da_tra, hd.so_tien_con_lai, hd.trang_thai_bao_hiem, hd.trang_thai_thanh_toan FROM hoa_don AS hd JOIN benh_nhan AS bn ON bn.ma_benh_nhan = hd.ma_benh_nhan ORDER BY hd.ngay_lap_hoa_don DESC"
+    },
+    "front_payments": {
+      "label": "Thanh toán",
+      "description": "Lịch sử thanh toán viện phí.",
+      "sql": "SELECT tt.ma_thanh_toan, tt.ngay_thanh_toan, hd.ma_hoa_don, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, tt.loai_thanh_toan, tt.so_tien, tt.phuong_thuc_thanh_toan, tt.trang_thai FROM thanh_toan AS tt JOIN hoa_don AS hd ON hd.ma_hoa_don = tt.ma_hoa_don JOIN benh_nhan AS bn ON bn.ma_benh_nhan = hd.ma_benh_nhan ORDER BY tt.ngay_thanh_toan DESC"
+    },
+    "front_insurance": {
+      "label": "Bảo hiểm bệnh nhân",
+      "description": "Thông tin thẻ bảo hiểm của bệnh nhân.",
+      "sql": "SELECT bhbn.ma_bao_hiem_benh_nhan, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, ct.ten_cong_ty_bao_hiem, bhbn.so_the_bao_hiem, bhbn.ngay_bat_dau, bhbn.ngay_het_han, bhbn.trang_thai FROM bao_hiem_benh_nhan AS bhbn JOIN benh_nhan AS bn ON bn.ma_benh_nhan = bhbn.ma_benh_nhan JOIN cong_ty_bao_hiem AS ct ON ct.ma_cong_ty_bao_hiem = bhbn.ma_cong_ty_bao_hiem ORDER BY bhbn.ngay_het_han DESC"
+    },
+    "nurse_appointments": {
+      "label": "Bệnh nhân có lịch khám",
+      "description": "Lịch hẹn và bệnh nhân cần hỗ trợ.",
+      "sql": "SELECT lhk.ma_lich_hen, lhk.ngay_gio_hen, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, bs.ho_ten AS ten_bac_si, pk.ten_phong_kham, lhk.trang_thai FROM lich_hen_kham AS lhk JOIN benh_nhan AS bn ON bn.ma_benh_nhan = lhk.ma_benh_nhan JOIN bac_si AS bs ON bs.ma_bac_si = lhk.ma_bac_si JOIN phong_kham AS pk ON pk.ma_phong_kham = lhk.ma_phong_kham ORDER BY lhk.ngay_gio_hen DESC"
+    },
+    "nurse_vitals": {
+      "label": "Sinh hiệu",
+      "description": "Chỉ số sinh hiệu trong các phiếu khám.",
+      "sql": "SELECT sh.ma_sinh_hieu, pk.ma_phieu_kham, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, sh.nhiet_do, sh.huyet_ap_tam_thu, sh.huyet_ap_tam_truong, sh.mach, sh.nhip_tho, sh.spo2, sh.bmi, sh.thoi_diem_do FROM sinh_hieu AS sh JOIN phieu_kham AS pk ON pk.ma_phieu_kham = sh.ma_phieu_kham JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan ORDER BY sh.thoi_diem_do DESC"
+    },
+    "nurse_exams": {
+      "label": "Phiếu khám",
+      "description": "Phiếu khám và triệu chứng/kết luận sơ bộ.",
+      "sql": "SELECT pk.ma_phieu_kham, pk.ngay_gio_kham, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, bs.ho_ten AS ten_bac_si, pk.trieu_chung, pk.ket_luan_so_bo, pk.trang_thai FROM phieu_kham AS pk JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan JOIN bac_si AS bs ON bs.ma_bac_si = pk.ma_bac_si ORDER BY pk.ngay_gio_kham DESC"
+    },
+    "nurse_diagnoses": {
+      "label": "Chẩn đoán",
+      "description": "Chẩn đoán và nhóm bệnh liên quan.",
+      "sql": "SELECT pk.ma_phieu_kham, pk.ngay_gio_kham, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, cd.ma_icd10, cd.ten_chan_doan, dmb.nhom_benh, cd.muc_do FROM phieu_kham AS pk JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan JOIN chan_doan AS cd ON cd.ma_phieu_kham = pk.ma_phieu_kham LEFT JOIN danh_muc_benh AS dmb ON dmb.ma_icd10 = cd.ma_icd10 ORDER BY pk.ngay_gio_kham DESC"
+    },
+    "lab_orders": {
+      "label": "Chỉ định xét nghiệm",
+      "description": "Chỉ định dịch vụ/xét nghiệm.",
+      "sql": "SELECT cdv.ma_chi_dinh, cdv.thoi_diem_chi_dinh, pk.ma_phieu_kham, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, dv.ten_dich_vu, cdv.so_luong, cdv.trang_thai FROM chi_dinh_dich_vu AS cdv JOIN phieu_kham AS pk ON pk.ma_phieu_kham = cdv.ma_phieu_kham JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan JOIN dich_vu_y_te AS dv ON dv.ma_dich_vu = cdv.ma_dich_vu ORDER BY cdv.thoi_diem_chi_dinh DESC"
+    },
+    "lab_results": {
+      "label": "Kết quả xét nghiệm",
+      "description": "Kết quả xét nghiệm/cận lâm sàng.",
+      "sql": "SELECT kq.ma_ket_qua, kq.thoi_diem_co_ket_qua, pk.ma_phieu_kham, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, dv.ten_dich_vu, kq.ten_chi_so, kq.gia_tri, kq.don_vi, kq.nhan_xet FROM ket_qua_xet_nghiem AS kq JOIN chi_dinh_dich_vu AS cdv ON cdv.ma_chi_dinh = kq.ma_chi_dinh JOIN phieu_kham AS pk ON pk.ma_phieu_kham = cdv.ma_phieu_kham JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan JOIN dich_vu_y_te AS dv ON dv.ma_dich_vu = cdv.ma_dich_vu ORDER BY kq.thoi_diem_co_ket_qua DESC"
+    },
+    "lab_services": {
+      "label": "Dịch vụ xét nghiệm",
+      "description": "Danh mục dịch vụ y tế/xét nghiệm đang áp dụng.",
+      "sql": "SELECT ma_dich_vu, ten_dich_vu, nhom_dich_vu, don_gia, co_bao_hiem, trang_thai FROM dich_vu_y_te ORDER BY nhom_dich_vu, ten_dich_vu"
+    },
+    "drug_catalog": {
+      "label": "Danh mục thuốc",
+      "description": "Danh mục thuốc và thông tin tồn kho.",
+      "sql": "SELECT ma_thuoc, ten_thuoc, hoat_chat, dang_bao_che, don_vi_tinh, don_gia, so_luong_ton, nguong_canh_bao_ton, trang_thai FROM thuoc ORDER BY ten_thuoc"
+    },
+    "low_stock_drugs": {
+      "label": "Thuốc tồn thấp",
+      "description": "Thuốc có số lượng tồn dưới hoặc bằng ngưỡng cảnh báo.",
+      "sql": "SELECT ma_thuoc, ten_thuoc, so_luong_ton, nguong_canh_bao_ton, trang_thai FROM thuoc WHERE so_luong_ton <= nguong_canh_bao_ton ORDER BY so_luong_ton ASC, ten_thuoc"
+    },
+    "pharmacist_prescriptions": {
+      "label": "Đơn thuốc",
+      "description": "Đơn thuốc và thông tin bệnh nhân tối thiểu.",
+      "sql": "SELECT dt.ma_don_thuoc, dt.ngay_ke_don, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, bs.ho_ten AS ten_bac_si, dt.loi_dan, dt.trang_thai FROM don_thuoc AS dt JOIN phieu_kham AS pk ON pk.ma_phieu_kham = dt.ma_phieu_kham JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan JOIN bac_si AS bs ON bs.ma_bac_si = dt.ma_bac_si_ke_don ORDER BY dt.ngay_ke_don DESC"
+    },
+    "pharmacist_prescription_details": {
+      "label": "Chi tiết đơn thuốc",
+      "description": "Chi tiết thuốc trong đơn.",
+      "sql": "SELECT ctdt.ma_chi_tiet_don_thuoc, dt.ma_don_thuoc, dt.ngay_ke_don, bn.ma_benh_nhan, bn.ho_ten AS ten_benh_nhan, t.ten_thuoc, ctdt.so_luong, ctdt.lieu_dung, ctdt.cach_dung, ctdt.so_ngay_dung FROM chi_tiet_don_thuoc AS ctdt JOIN don_thuoc AS dt ON dt.ma_don_thuoc = ctdt.ma_don_thuoc JOIN phieu_kham AS pk ON pk.ma_phieu_kham = dt.ma_phieu_kham JOIN benh_nhan AS bn ON bn.ma_benh_nhan = pk.ma_benh_nhan JOIN thuoc AS t ON t.ma_thuoc = ctdt.ma_thuoc ORDER BY dt.ngay_ke_don DESC"
+    },
+    "patient_profile": {
+      "label": "Hồ sơ của tôi",
+      "description": "Thông tin hồ sơ cá nhân của bệnh nhân đăng nhập.",
+      "sql": "SELECT ma_benh_nhan, ho_ten, gioi_tinh, ngay_sinh, so_dien_thoai, email, dia_chi_chi_tiet, phuong_xa, tinh_thanh, nhom_mau, di_ung, tien_su_benh, trang_thai FROM benh_nhan ORDER BY ma_benh_nhan"
+    },
+    "patient_appointments": {
+      "label": "Lịch hẹn của tôi",
+      "description": "Lịch hẹn khám cá nhân.",
+      "sql": "SELECT lhk.ma_lich_hen, lhk.ngay_gio_hen, bs.ho_ten AS ten_bac_si, pk.ten_phong_kham, lhk.ly_do_kham, lhk.trang_thai FROM lich_hen_kham AS lhk JOIN bac_si AS bs ON bs.ma_bac_si = lhk.ma_bac_si JOIN phong_kham AS pk ON pk.ma_phong_kham = lhk.ma_phong_kham ORDER BY lhk.ngay_gio_hen DESC"
+    },
+    "patient_exams": {
+      "label": "Phiếu khám của tôi",
+      "description": "Phiếu khám và chẩn đoán của bệnh nhân đăng nhập.",
+      "sql": "SELECT pk.ma_phieu_kham, pk.ngay_gio_kham, bs.ho_ten AS ten_bac_si, pk.trieu_chung, pk.ket_luan_so_bo, cd.ma_icd10, cd.ten_chan_doan, cd.muc_do, pk.trang_thai FROM phieu_kham AS pk JOIN bac_si AS bs ON bs.ma_bac_si = pk.ma_bac_si LEFT JOIN chan_doan AS cd ON cd.ma_phieu_kham = pk.ma_phieu_kham ORDER BY pk.ngay_gio_kham DESC"
+    },
+    "patient_prescriptions": {
+      "label": "Đơn thuốc của tôi",
+      "description": "Đơn thuốc của bệnh nhân đăng nhập.",
+      "sql": "SELECT dt.ma_don_thuoc, dt.ngay_ke_don, bs.ho_ten AS ten_bac_si, dt.loi_dan, dt.trang_thai FROM don_thuoc AS dt JOIN phieu_kham AS pk ON pk.ma_phieu_kham = dt.ma_phieu_kham JOIN bac_si AS bs ON bs.ma_bac_si = dt.ma_bac_si_ke_don ORDER BY dt.ngay_ke_don DESC"
+    },
+    "patient_lab_results": {
+      "label": "Kết quả xét nghiệm của tôi",
+      "description": "Kết quả xét nghiệm cá nhân.",
+      "sql": "SELECT pk.ma_phieu_kham, dv.ten_dich_vu, kq.ten_chi_so, kq.gia_tri, kq.don_vi, kq.nhan_xet, kq.thoi_diem_co_ket_qua FROM ket_qua_xet_nghiem AS kq JOIN chi_dinh_dich_vu AS cdv ON cdv.ma_chi_dinh = kq.ma_chi_dinh JOIN phieu_kham AS pk ON pk.ma_phieu_kham = cdv.ma_phieu_kham JOIN dich_vu_y_te AS dv ON dv.ma_dich_vu = cdv.ma_dich_vu ORDER BY kq.thoi_diem_co_ket_qua DESC"
+    },
+    "patient_invoices": {
+      "label": "Viện phí của tôi",
+      "description": "Hóa đơn và trạng thái thanh toán cá nhân.",
+      "sql": "SELECT ma_hoa_don, ngay_lap_hoa_don, tong_tien, tien_benh_nhan_phai_tra, tien_benh_nhan_da_tra, so_tien_con_lai, trang_thai_bao_hiem, trang_thai_thanh_toan FROM hoa_don ORDER BY ngay_lap_hoa_don DESC"
+    },
+    "patient_insurance": {
+      "label": "Bảo hiểm của tôi",
+      "description": "Thông tin thẻ bảo hiểm cá nhân.",
+      "sql": "SELECT bhbn.ma_bao_hiem_benh_nhan, ct.ten_cong_ty_bao_hiem, bhbn.so_the_bao_hiem, bhbn.ngay_bat_dau, bhbn.ngay_het_han, bhbn.muc_chi_tra_mac_dinh, bhbn.han_muc_nam, bhbn.so_tien_da_su_dung, bhbn.trang_thai FROM bao_hiem_benh_nhan AS bhbn JOIN cong_ty_bao_hiem AS ct ON ct.ma_cong_ty_bao_hiem = bhbn.ma_cong_ty_bao_hiem ORDER BY bhbn.ngay_het_han DESC"
+    }
+  }
+}

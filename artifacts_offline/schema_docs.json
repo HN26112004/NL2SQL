@@ -1,0 +1,2323 @@
+[
+  {
+    "table_name": "bac_si",
+    "table_comment": "Thông tin bác sĩ",
+    "aliases": [
+      "bác sĩ",
+      "bác sỹ",
+      "bs",
+      "y bác sĩ"
+    ],
+    "primary_key": [
+      "ma_bac_si"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_bac_si",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ho_ten",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": [
+          "họ tên",
+          "tên",
+          "tên đầy đủ"
+        ]
+      },
+      {
+        "column_name": "gioi_tinh",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": [
+          "giới tính",
+          "nam nữ"
+        ]
+      },
+      {
+        "column_name": "ngay_sinh",
+        "column_type": "date",
+        "column_comment": "",
+        "aliases": [
+          "ngày sinh",
+          "năm sinh",
+          "tuổi"
+        ]
+      },
+      {
+        "column_name": "so_dien_thoai",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": [
+          "số điện thoại",
+          "sđt",
+          "điện thoại"
+        ]
+      },
+      {
+        "column_name": "email",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_cccd",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": [
+          "căn cước",
+          "cccd",
+          "cmnd"
+        ]
+      },
+      {
+        "column_name": "ma_chuyen_khoa",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_khoa_phong",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "hoc_vi",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "hoc_ham",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_nam_kinh_nghiem",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "chung_chi_hanh_nghe",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "bac_si",
+        "column_name": "ma_chuyen_khoa",
+        "constraint_name": "fk_bac_si_01",
+        "ref_table": "chuyen_khoa",
+        "ref_column": "ma_chuyen_khoa"
+      },
+      {
+        "table_name": "bac_si",
+        "column_name": "ma_khoa_phong",
+        "constraint_name": "fk_bac_si_02",
+        "ref_table": "khoa_phong",
+        "ref_column": "ma_khoa_phong"
+      }
+    ]
+  },
+  {
+    "table_name": "bao_hiem_benh_nhan",
+    "table_comment": "Thông tin thẻ bảo hiểm của bệnh nhân",
+    "aliases": [
+      "bảo hiểm bệnh nhân",
+      "thẻ bảo hiểm",
+      "bảo hiểm còn hiệu lực"
+    ],
+    "primary_key": [
+      "ma_bao_hiem_benh_nhan"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_bao_hiem_benh_nhan",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_benh_nhan",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": [
+          "mã bệnh nhân",
+          "mã người bệnh",
+          "id bệnh nhân"
+        ]
+      },
+      {
+        "column_name": "ma_cong_ty_bao_hiem",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_the_bao_hiem",
+        "column_type": "varchar(40)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ngay_bat_dau",
+        "column_type": "date",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ngay_het_han",
+        "column_type": "date",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "muc_chi_tra_mac_dinh",
+        "column_type": "decimal(5,2)",
+        "column_comment": "Tỷ lệ phần trăm chi trả mặc định",
+        "aliases": []
+      },
+      {
+        "column_name": "han_muc_nam",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_tien_da_su_dung",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "bao_hiem_benh_nhan",
+        "column_name": "ma_benh_nhan",
+        "constraint_name": "fk_bhbn_01",
+        "ref_table": "benh_nhan",
+        "ref_column": "ma_benh_nhan"
+      },
+      {
+        "table_name": "bao_hiem_benh_nhan",
+        "column_name": "ma_cong_ty_bao_hiem",
+        "constraint_name": "fk_bhbn_02",
+        "ref_table": "cong_ty_bao_hiem",
+        "ref_column": "ma_cong_ty_bao_hiem"
+      }
+    ]
+  },
+  {
+    "table_name": "benh_nhan",
+    "table_comment": "Bảng trục chính lưu hồ sơ bệnh nhân",
+    "aliases": [
+      "bệnh nhân",
+      "người bệnh",
+      "hồ sơ bệnh nhân",
+      "người khám",
+      "BN"
+    ],
+    "primary_key": [
+      "ma_benh_nhan"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_benh_nhan",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": [
+          "mã bệnh nhân",
+          "mã người bệnh",
+          "id bệnh nhân"
+        ]
+      },
+      {
+        "column_name": "ho_ten",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": [
+          "họ tên",
+          "tên",
+          "tên đầy đủ"
+        ]
+      },
+      {
+        "column_name": "gioi_tinh",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": [
+          "giới tính",
+          "nam nữ"
+        ]
+      },
+      {
+        "column_name": "ngay_sinh",
+        "column_type": "date",
+        "column_comment": "",
+        "aliases": [
+          "ngày sinh",
+          "năm sinh",
+          "tuổi"
+        ]
+      },
+      {
+        "column_name": "so_dien_thoai",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": [
+          "số điện thoại",
+          "sđt",
+          "điện thoại"
+        ]
+      },
+      {
+        "column_name": "email",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_cccd",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": [
+          "căn cước",
+          "cccd",
+          "cmnd"
+        ]
+      },
+      {
+        "column_name": "dia_chi_chi_tiet",
+        "column_type": "varchar(180)",
+        "column_comment": "Số nhà/ngõ/tổ/thôn; không lặp lại phường xã, tỉnh thành",
+        "aliases": [
+          "địa chỉ chi tiết",
+          "số nhà",
+          "ngõ",
+          "tổ dân phố",
+          "nơi ở"
+        ]
+      },
+      {
+        "column_name": "phuong_xa",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": [
+          "phường",
+          "xã",
+          "phường xã"
+        ]
+      },
+      {
+        "column_name": "tinh_thanh",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": [
+          "tỉnh",
+          "thành phố",
+          "tỉnh thành",
+          "địa phương"
+        ]
+      },
+      {
+        "column_name": "nghe_nghiep",
+        "column_type": "varchar(100)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "nhom_mau",
+        "column_type": "varchar(5)",
+        "column_comment": "",
+        "aliases": [
+          "nhóm máu",
+          "máu a",
+          "máu b",
+          "máu ab",
+          "máu o"
+        ]
+      },
+      {
+        "column_name": "di_ung",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "tien_su_benh",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ngay_tao_ho_so",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table_name": "chan_doan",
+    "table_comment": "Chẩn đoán của phiếu khám, có thể đối chiếu danh mục bệnh qua ma_icd10",
+    "aliases": [
+      "chẩn đoán",
+      "bệnh",
+      "kết luận bệnh"
+    ],
+    "primary_key": [
+      "ma_chan_doan"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_chan_doan",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_phieu_kham",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_icd10",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ten_chan_doan",
+        "column_type": "varchar(180)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "loai_chan_doan",
+        "column_type": "varchar(50)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "muc_do",
+        "column_type": "varchar(50)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "chan_doan",
+        "column_name": "ma_phieu_kham",
+        "constraint_name": "fk_cd_01",
+        "ref_table": "phieu_kham",
+        "ref_column": "ma_phieu_kham"
+      },
+      {
+        "table_name": "chan_doan",
+        "column_name": "ma_icd10",
+        "constraint_name": "fk_cd_02",
+        "ref_table": "danh_muc_benh",
+        "ref_column": "ma_icd10"
+      }
+    ]
+  },
+  {
+    "table_name": "chi_dinh_dich_vu",
+    "table_comment": "Dịch vụ được bác sĩ chỉ định trong phiếu khám",
+    "aliases": [
+      "chỉ định",
+      "chỉ định dịch vụ",
+      "dịch vụ đã chỉ định"
+    ],
+    "primary_key": [
+      "ma_chi_dinh"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_chi_dinh",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_phieu_kham",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_dich_vu",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": [
+          "mã dịch vụ",
+          "số thứ tự dịch vụ",
+          "stt dịch vụ"
+        ]
+      },
+      {
+        "column_name": "ma_bac_si_chi_dinh",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "thoi_diem_chi_dinh",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_luong",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "chi_dinh_dich_vu",
+        "column_name": "ma_phieu_kham",
+        "constraint_name": "fk_cddv_01",
+        "ref_table": "phieu_kham",
+        "ref_column": "ma_phieu_kham"
+      },
+      {
+        "table_name": "chi_dinh_dich_vu",
+        "column_name": "ma_dich_vu",
+        "constraint_name": "fk_cddv_02",
+        "ref_table": "dich_vu_y_te",
+        "ref_column": "ma_dich_vu"
+      },
+      {
+        "table_name": "chi_dinh_dich_vu",
+        "column_name": "ma_bac_si_chi_dinh",
+        "constraint_name": "fk_cddv_03",
+        "ref_table": "bac_si",
+        "ref_column": "ma_bac_si"
+      }
+    ]
+  },
+  {
+    "table_name": "chi_tiet_don_thuoc",
+    "table_comment": "Các dòng thuốc trong một đơn thuốc",
+    "aliases": [
+      "chi tiết đơn thuốc",
+      "thuốc được kê"
+    ],
+    "primary_key": [
+      "ma_chi_tiet_don_thuoc"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_chi_tiet_don_thuoc",
+        "column_type": "varchar(14)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_don_thuoc",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_thuoc",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": [
+          "mã thuốc",
+          "số thứ tự thuốc",
+          "stt thuốc",
+          "id thuốc"
+        ]
+      },
+      {
+        "column_name": "so_luong",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "lieu_dung",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "cach_dung",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_ngay_dung",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "chi_tiet_don_thuoc",
+        "column_name": "ma_don_thuoc",
+        "constraint_name": "fk_ctdt_01",
+        "ref_table": "don_thuoc",
+        "ref_column": "ma_don_thuoc"
+      },
+      {
+        "table_name": "chi_tiet_don_thuoc",
+        "column_name": "ma_thuoc",
+        "constraint_name": "fk_ctdt_02",
+        "ref_table": "thuoc",
+        "ref_column": "ma_thuoc"
+      }
+    ]
+  },
+  {
+    "table_name": "chi_tiet_hoa_don",
+    "table_comment": "Chi tiết hóa đơn theo từng dòng phí",
+    "aliases": [
+      "chi tiết hóa đơn",
+      "dòng hóa đơn",
+      "dịch vụ phát sinh",
+      "dòng phí",
+      "mục phí",
+      "khoản phí",
+      "dịch vụ đã phát sinh",
+      "thuốc trong hóa đơn"
+    ],
+    "primary_key": [
+      "ma_chi_tiet_hoa_don"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_chi_tiet_hoa_don",
+        "column_type": "varchar(14)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_hoa_don",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "loai_muc_phi",
+        "column_type": "varchar(40)",
+        "column_comment": "Khám, Dịch vụ, Thuốc",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_dich_vu",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": [
+          "mã dịch vụ",
+          "số thứ tự dịch vụ",
+          "stt dịch vụ"
+        ]
+      },
+      {
+        "column_name": "ma_thuoc",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": [
+          "mã thuốc",
+          "số thứ tự thuốc",
+          "stt thuốc",
+          "id thuốc"
+        ]
+      },
+      {
+        "column_name": "mo_ta",
+        "column_type": "varchar(180)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_luong",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "don_gia",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "thanh_tien",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "duoc_bao_hiem_chi_tra",
+        "column_type": "tinyint(1)",
+        "column_comment": "",
+        "aliases": [
+          "được bảo hiểm chi trả",
+          "không được bảo hiểm chi trả",
+          "bảo hiểm chi trả dòng phí"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "chi_tiet_hoa_don",
+        "column_name": "ma_hoa_don",
+        "constraint_name": "fk_cthd_01",
+        "ref_table": "hoa_don",
+        "ref_column": "ma_hoa_don"
+      },
+      {
+        "table_name": "chi_tiet_hoa_don",
+        "column_name": "ma_dich_vu",
+        "constraint_name": "fk_cthd_02",
+        "ref_table": "dich_vu_y_te",
+        "ref_column": "ma_dich_vu"
+      },
+      {
+        "table_name": "chi_tiet_hoa_don",
+        "column_name": "ma_thuoc",
+        "constraint_name": "fk_cthd_03",
+        "ref_table": "thuoc",
+        "ref_column": "ma_thuoc"
+      }
+    ]
+  },
+  {
+    "table_name": "chuyen_khoa",
+    "table_comment": "Danh mục chuyên khoa khám chữa bệnh",
+    "aliases": [],
+    "primary_key": [
+      "ma_chuyen_khoa"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_chuyen_khoa",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ten_chuyen_khoa",
+        "column_type": "varchar(150)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "mo_ta",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      }
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table_name": "cong_ty_bao_hiem",
+    "table_comment": "Đơn vị/công ty bảo hiểm liên kết",
+    "aliases": [
+      "công ty bảo hiểm",
+      "đơn vị bảo hiểm",
+      "bảo hiểm"
+    ],
+    "primary_key": [
+      "ma_cong_ty_bao_hiem"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_cong_ty_bao_hiem",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ten_cong_ty_bao_hiem",
+        "column_type": "varchar(180)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "loai_bao_hiem",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "dia_chi_chi_tiet",
+        "column_type": "varchar(180)",
+        "column_comment": "",
+        "aliases": [
+          "địa chỉ chi tiết",
+          "số nhà",
+          "ngõ",
+          "tổ dân phố",
+          "nơi ở"
+        ]
+      },
+      {
+        "column_name": "phuong_xa",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": [
+          "phường",
+          "xã",
+          "phường xã"
+        ]
+      },
+      {
+        "column_name": "tinh_thanh",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": [
+          "tỉnh",
+          "thành phố",
+          "tỉnh thành",
+          "địa phương"
+        ]
+      },
+      {
+        "column_name": "so_dien_thoai",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": [
+          "số điện thoại",
+          "sđt",
+          "điện thoại"
+        ]
+      },
+      {
+        "column_name": "email",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      }
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table_name": "danh_muc_benh",
+    "table_comment": "Danh mục bệnh chuẩn hóa theo mã ICD10 và nhóm bệnh",
+    "aliases": [],
+    "primary_key": [
+      "ma_benh"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_benh",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_icd10",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ten_benh",
+        "column_type": "varchar(180)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "nhom_benh",
+        "column_type": "varchar(100)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "mo_ta",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      }
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table_name": "dich_vu_y_te",
+    "table_comment": "Danh mục dịch vụ y tế",
+    "aliases": [
+      "dịch vụ",
+      "dịch vụ y tế",
+      "xét nghiệm",
+      "siêu âm",
+      "chụp x quang",
+      "danh mục dịch vụ",
+      "bảng giá dịch vụ",
+      "dịch vụ không bảo hiểm",
+      "dịch vụ không được bảo hiểm"
+    ],
+    "primary_key": [
+      "ma_dich_vu"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_dich_vu",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": [
+          "mã dịch vụ",
+          "số thứ tự dịch vụ",
+          "stt dịch vụ"
+        ]
+      },
+      {
+        "column_name": "ten_dich_vu",
+        "column_type": "varchar(180)",
+        "column_comment": "",
+        "aliases": [
+          "tên dịch vụ"
+        ]
+      },
+      {
+        "column_name": "nhom_dich_vu",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "don_gia",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "co_bao_hiem",
+        "column_type": "tinyint(1)",
+        "column_comment": "",
+        "aliases": [
+          "có bảo hiểm",
+          "được bảo hiểm",
+          "bảo hiểm chi trả theo danh mục"
+        ]
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table_name": "don_thuoc",
+    "table_comment": "Đơn thuốc của phiếu khám",
+    "aliases": [
+      "đơn thuốc",
+      "toa thuốc"
+    ],
+    "primary_key": [
+      "ma_don_thuoc"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_don_thuoc",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_phieu_kham",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_bac_si_ke_don",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ngay_ke_don",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "loi_dan",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "don_thuoc",
+        "column_name": "ma_phieu_kham",
+        "constraint_name": "fk_dt_01",
+        "ref_table": "phieu_kham",
+        "ref_column": "ma_phieu_kham"
+      },
+      {
+        "table_name": "don_thuoc",
+        "column_name": "ma_bac_si_ke_don",
+        "constraint_name": "fk_dt_02",
+        "ref_table": "bac_si",
+        "ref_column": "ma_bac_si"
+      }
+    ]
+  },
+  {
+    "table_name": "hoa_don",
+    "table_comment": "Hóa đơn viện phí có tách phần bảo hiểm và phần bệnh nhân",
+    "aliases": [
+      "hóa đơn",
+      "viện phí",
+      "chi phí",
+      "công nợ",
+      "còn nợ",
+      "doanh thu",
+      "nợ viện phí",
+      "còn nợ viện phí",
+      "bảo hiểm từ chối",
+      "bảo hiểm duyệt",
+      "bảo hiểm đã thanh toán",
+      "bệnh nhân còn nợ"
+    ],
+    "primary_key": [
+      "ma_hoa_don"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_hoa_don",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_phieu_kham",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_benh_nhan",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": [
+          "mã bệnh nhân",
+          "mã người bệnh",
+          "id bệnh nhân"
+        ]
+      },
+      {
+        "column_name": "ma_bao_hiem_benh_nhan",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ngay_lap_hoa_don",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": [
+          "ngày lập hóa đơn",
+          "ngày hóa đơn"
+        ]
+      },
+      {
+        "column_name": "tong_tien_dich_vu",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "tong_tien_thuoc",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "tong_tien",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": [
+          "tổng tiền",
+          "tổng chi phí",
+          "tổng viện phí"
+        ]
+      },
+      {
+        "column_name": "tien_bao_hiem_du_kien",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": [
+          "bảo hiểm dự kiến",
+          "tiền bảo hiểm dự kiến"
+        ]
+      },
+      {
+        "column_name": "tien_bao_hiem_duyet",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": [
+          "bảo hiểm duyệt",
+          "được bảo hiểm chi trả"
+        ]
+      },
+      {
+        "column_name": "tien_bao_hiem_da_thanh_toan",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": [
+          "bảo hiểm đã trả",
+          "bảo hiểm thanh toán"
+        ]
+      },
+      {
+        "column_name": "tien_bao_hiem_tu_choi",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": [
+          "bảo hiểm từ chối",
+          "tiền bảo hiểm từ chối",
+          "không được bảo hiểm duyệt"
+        ]
+      },
+      {
+        "column_name": "ly_do_tu_choi_bao_hiem",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": [
+          "lý do từ chối bảo hiểm",
+          "vì sao không được bảo hiểm chi trả"
+        ]
+      },
+      {
+        "column_name": "tien_giam_gia",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "tien_benh_nhan_phai_tra",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": [
+          "bệnh nhân phải trả",
+          "người bệnh phải trả"
+        ]
+      },
+      {
+        "column_name": "tien_benh_nhan_da_tra",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": [
+          "bệnh nhân đã trả",
+          "người bệnh đã trả"
+        ]
+      },
+      {
+        "column_name": "so_tien_con_lai",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": [
+          "còn lại",
+          "còn nợ",
+          "chưa trả",
+          "nợ viện phí"
+        ]
+      },
+      {
+        "column_name": "trang_thai_bao_hiem",
+        "column_type": "varchar(40)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái bảo hiểm"
+        ]
+      },
+      {
+        "column_name": "trang_thai_thanh_toan",
+        "column_type": "varchar(40)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái thanh toán"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "hoa_don",
+        "column_name": "ma_phieu_kham",
+        "constraint_name": "fk_hd_01",
+        "ref_table": "phieu_kham",
+        "ref_column": "ma_phieu_kham"
+      },
+      {
+        "table_name": "hoa_don",
+        "column_name": "ma_benh_nhan",
+        "constraint_name": "fk_hd_02",
+        "ref_table": "benh_nhan",
+        "ref_column": "ma_benh_nhan"
+      },
+      {
+        "table_name": "hoa_don",
+        "column_name": "ma_bao_hiem_benh_nhan",
+        "constraint_name": "fk_hd_03",
+        "ref_table": "bao_hiem_benh_nhan",
+        "ref_column": "ma_bao_hiem_benh_nhan"
+      }
+    ]
+  },
+  {
+    "table_name": "ket_qua_xet_nghiem",
+    "table_comment": "Kết quả xét nghiệm/cận lâm sàng",
+    "aliases": [
+      "kết quả xét nghiệm",
+      "kết quả cận lâm sàng",
+      "xét nghiệm"
+    ],
+    "primary_key": [
+      "ma_ket_qua"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_ket_qua",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_chi_dinh",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ten_chi_so",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "gia_tri",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "don_vi",
+        "column_type": "varchar(40)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "khoang_tham_chieu",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "nhan_xet",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "thoi_diem_co_ket_qua",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "ket_qua_xet_nghiem",
+        "column_name": "ma_chi_dinh",
+        "constraint_name": "fk_kqxn_01",
+        "ref_table": "chi_dinh_dich_vu",
+        "ref_column": "ma_chi_dinh"
+      }
+    ]
+  },
+  {
+    "table_name": "khoa_phong",
+    "table_comment": "Danh mục khoa/phòng trong bệnh viện",
+    "aliases": [],
+    "primary_key": [
+      "ma_khoa_phong"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_khoa_phong",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ten_khoa_phong",
+        "column_type": "varchar(150)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "loai_khoa_phong",
+        "column_type": "varchar(50)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "tang",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_dien_thoai",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": [
+          "số điện thoại",
+          "sđt",
+          "điện thoại"
+        ]
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table_name": "lich_hen_kham",
+    "table_comment": "Lịch hẹn khám, tách rõ kênh đặt lịch và người đặt lịch",
+    "aliases": [
+      "lịch hẹn",
+      "lịch khám",
+      "đặt lịch",
+      "cuộc hẹn",
+      "kênh đặt lịch",
+      "người đặt lịch",
+      "đặt lịch qua"
+    ],
+    "primary_key": [
+      "ma_lich_hen"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_lich_hen",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_benh_nhan",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": [
+          "mã bệnh nhân",
+          "mã người bệnh",
+          "id bệnh nhân"
+        ]
+      },
+      {
+        "column_name": "ma_bac_si",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_phong_kham",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ngay_gio_hen",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": [
+          "ngày giờ hẹn",
+          "thời gian hẹn",
+          "lịch hẹn ngày"
+        ]
+      },
+      {
+        "column_name": "ly_do_kham",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": [
+          "lý do khám",
+          "lý do hẹn",
+          "triệu chứng hẹn khám"
+        ]
+      },
+      {
+        "column_name": "kenh_dat_lich",
+        "column_type": "varchar(50)",
+        "column_comment": "Trực tiếp, Điện thoại, Zalo, Website, Ứng dụng",
+        "aliases": [
+          "kênh đặt lịch",
+          "cách đặt lịch",
+          "đặt qua",
+          "zalo",
+          "điện thoại",
+          "website",
+          "trực tiếp"
+        ]
+      },
+      {
+        "column_name": "nguoi_dat_lich",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": [
+          "người đặt lịch",
+          "ai đặt lịch"
+        ]
+      },
+      {
+        "column_name": "so_dien_thoai_nguoi_dat",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "lich_hen_kham",
+        "column_name": "ma_benh_nhan",
+        "constraint_name": "fk_lhk_01",
+        "ref_table": "benh_nhan",
+        "ref_column": "ma_benh_nhan"
+      },
+      {
+        "table_name": "lich_hen_kham",
+        "column_name": "ma_bac_si",
+        "constraint_name": "fk_lhk_02",
+        "ref_table": "bac_si",
+        "ref_column": "ma_bac_si"
+      },
+      {
+        "table_name": "lich_hen_kham",
+        "column_name": "ma_phong_kham",
+        "constraint_name": "fk_lhk_03",
+        "ref_table": "phong_kham",
+        "ref_column": "ma_phong_kham"
+      }
+    ]
+  },
+  {
+    "table_name": "nhan_vien",
+    "table_comment": "Nhân viên hành chính, điều dưỡng, thu ngân, xét nghiệm",
+    "aliases": [
+      "nhân viên",
+      "lễ tân",
+      "điều dưỡng",
+      "kế toán",
+      "thu ngân"
+    ],
+    "primary_key": [
+      "ma_nhan_vien"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_nhan_vien",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ho_ten",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": [
+          "họ tên",
+          "tên",
+          "tên đầy đủ"
+        ]
+      },
+      {
+        "column_name": "gioi_tinh",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": [
+          "giới tính",
+          "nam nữ"
+        ]
+      },
+      {
+        "column_name": "ngay_sinh",
+        "column_type": "date",
+        "column_comment": "",
+        "aliases": [
+          "ngày sinh",
+          "năm sinh",
+          "tuổi"
+        ]
+      },
+      {
+        "column_name": "so_dien_thoai",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": [
+          "số điện thoại",
+          "sđt",
+          "điện thoại"
+        ]
+      },
+      {
+        "column_name": "email",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_cccd",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": [
+          "căn cước",
+          "cccd",
+          "cmnd"
+        ]
+      },
+      {
+        "column_name": "ma_khoa_phong",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "chuc_vu",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ngay_vao_lam",
+        "column_type": "date",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "nhan_vien",
+        "column_name": "ma_khoa_phong",
+        "constraint_name": "fk_nhan_vien_01",
+        "ref_table": "khoa_phong",
+        "ref_column": "ma_khoa_phong"
+      }
+    ]
+  },
+  {
+    "table_name": "phieu_kham",
+    "table_comment": "Phiếu khám phát sinh từ lịch hẹn",
+    "aliases": [
+      "phiếu khám",
+      "lượt khám",
+      "ca khám",
+      "hồ sơ khám"
+    ],
+    "primary_key": [
+      "ma_phieu_kham"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_phieu_kham",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_lich_hen",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_benh_nhan",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": [
+          "mã bệnh nhân",
+          "mã người bệnh",
+          "id bệnh nhân"
+        ]
+      },
+      {
+        "column_name": "ma_bac_si",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_phong_kham",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ngay_gio_kham",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": [
+          "ngày giờ khám",
+          "thời gian khám"
+        ]
+      },
+      {
+        "column_name": "trieu_chung",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ket_luan_so_bo",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "phieu_kham",
+        "column_name": "ma_lich_hen",
+        "constraint_name": "fk_pk_01",
+        "ref_table": "lich_hen_kham",
+        "ref_column": "ma_lich_hen"
+      },
+      {
+        "table_name": "phieu_kham",
+        "column_name": "ma_benh_nhan",
+        "constraint_name": "fk_pk_02",
+        "ref_table": "benh_nhan",
+        "ref_column": "ma_benh_nhan"
+      },
+      {
+        "table_name": "phieu_kham",
+        "column_name": "ma_bac_si",
+        "constraint_name": "fk_pk_03",
+        "ref_table": "bac_si",
+        "ref_column": "ma_bac_si"
+      },
+      {
+        "table_name": "phieu_kham",
+        "column_name": "ma_phong_kham",
+        "constraint_name": "fk_pk_04",
+        "ref_table": "phong_kham",
+        "ref_column": "ma_phong_kham"
+      }
+    ]
+  },
+  {
+    "table_name": "phong_kham",
+    "table_comment": "Phòng khám/không gian khám cụ thể",
+    "aliases": [
+      "phòng khám",
+      "phong kham",
+      "phòng khám bệnh",
+      "phòng hẹn khám"
+    ],
+    "primary_key": [
+      "ma_phong_kham"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_phong_kham",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ten_phong_kham",
+        "column_type": "varchar(150)",
+        "column_comment": "",
+        "aliases": [
+          "tên phòng khám",
+          "phòng khám"
+        ]
+      },
+      {
+        "column_name": "ma_khoa_phong",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "tang",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_phong",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "phong_kham",
+        "column_name": "ma_khoa_phong",
+        "constraint_name": "fk_phong_kham_01",
+        "ref_table": "khoa_phong",
+        "ref_column": "ma_khoa_phong"
+      }
+    ]
+  },
+  {
+    "table_name": "sinh_hieu",
+    "table_comment": "Sinh hiệu đo trong lượt khám",
+    "aliases": [
+      "sinh hiệu",
+      "mạch",
+      "huyết áp",
+      "nhiệt độ",
+      "spo2",
+      "bmi",
+      "huyết áp cao",
+      "huyết áp thấp",
+      "bmi cao",
+      "thừa cân",
+      "béo phì"
+    ],
+    "primary_key": [
+      "ma_sinh_hieu"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_sinh_hieu",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_phieu_kham",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "nhiet_do",
+        "column_type": "decimal(4,1)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "huyet_ap_tam_thu",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": [
+          "huyết áp tâm thu",
+          "tâm thu"
+        ]
+      },
+      {
+        "column_name": "huyet_ap_tam_truong",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": [
+          "huyết áp tâm trương",
+          "tâm trương"
+        ]
+      },
+      {
+        "column_name": "mach",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "nhip_tho",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "spo2",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "chieu_cao_cm",
+        "column_type": "decimal(5,1)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "can_nang_kg",
+        "column_type": "decimal(5,1)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "bmi",
+        "column_type": "decimal(4,1)",
+        "column_comment": "",
+        "aliases": [
+          "bmi",
+          "chỉ số bmi",
+          "chỉ số khối cơ thể"
+        ]
+      },
+      {
+        "column_name": "thoi_diem_do",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "sinh_hieu",
+        "column_name": "ma_phieu_kham",
+        "constraint_name": "fk_sh_01",
+        "ref_table": "phieu_kham",
+        "ref_column": "ma_phieu_kham"
+      }
+    ]
+  },
+  {
+    "table_name": "tai_khoan",
+    "table_comment": "Tài khoản đăng nhập hệ thống, liên kết bệnh nhân/bác sĩ/nhân viên theo vai trò",
+    "aliases": [],
+    "primary_key": [
+      "ma_tai_khoan"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_tai_khoan",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ten_dang_nhap",
+        "column_type": "varchar(60)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "mat_khau",
+        "column_type": "varchar(255)",
+        "column_comment": "Mật khẩu lưu dạng hash PBKDF2-SHA256, không lưu mật khẩu thô",
+        "aliases": []
+      },
+      {
+        "column_name": "ten_hien_thi",
+        "column_type": "varchar(120)",
+        "column_comment": "Họ và tên người dùng hiển thị trên hệ thống",
+        "aliases": []
+      },
+      {
+        "column_name": "vai_tro",
+        "column_type": "varchar(40)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_benh_nhan",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": [
+          "mã bệnh nhân",
+          "mã người bệnh",
+          "id bệnh nhân"
+        ]
+      },
+      {
+        "column_name": "ma_bac_si",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_nhan_vien",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "email",
+        "column_type": "varchar(120)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_dien_thoai",
+        "column_type": "varchar(20)",
+        "column_comment": "",
+        "aliases": [
+          "số điện thoại",
+          "sđt",
+          "điện thoại"
+        ]
+      },
+      {
+        "column_name": "ngay_tao",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "lan_dang_nhap_cuoi",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "nguoi_tao",
+        "column_type": "varchar(120)",
+        "column_comment": "Tên hiển thị của tài khoản tạo bản ghi",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "tai_khoan",
+        "column_name": "ma_bac_si",
+        "constraint_name": "fk_tai_khoan_bac_si",
+        "ref_table": "bac_si",
+        "ref_column": "ma_bac_si"
+      },
+      {
+        "table_name": "tai_khoan",
+        "column_name": "ma_benh_nhan",
+        "constraint_name": "fk_tai_khoan_benh_nhan",
+        "ref_table": "benh_nhan",
+        "ref_column": "ma_benh_nhan"
+      },
+      {
+        "table_name": "tai_khoan",
+        "column_name": "ma_nhan_vien",
+        "constraint_name": "fk_tai_khoan_nhan_vien",
+        "ref_table": "nhan_vien",
+        "ref_column": "ma_nhan_vien"
+      }
+    ]
+  },
+  {
+    "table_name": "thanh_toan",
+    "table_comment": "Giao dịch thanh toán từ bệnh nhân hoặc bảo hiểm",
+    "aliases": [
+      "thanh toán",
+      "đã trả",
+      "đã thanh toán",
+      "thu tiền",
+      "bệnh nhân trả",
+      "bảo hiểm trả",
+      "giao dịch thanh toán",
+      "phương thức thanh toán",
+      "tiền đã thu"
+    ],
+    "primary_key": [
+      "ma_thanh_toan"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_thanh_toan",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_hoa_don",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_nhan_vien_thu",
+        "column_type": "varchar(10)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_bao_hiem_benh_nhan",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ngay_thanh_toan",
+        "column_type": "datetime",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "loai_thanh_toan",
+        "column_type": "varchar(40)",
+        "column_comment": "Bệnh nhân, Bảo hiểm",
+        "aliases": []
+      },
+      {
+        "column_name": "so_tien",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "phuong_thuc_thanh_toan",
+        "column_type": "varchar(50)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "ma_giao_dich",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "thanh_toan",
+        "column_name": "ma_hoa_don",
+        "constraint_name": "fk_tt_01",
+        "ref_table": "hoa_don",
+        "ref_column": "ma_hoa_don"
+      },
+      {
+        "table_name": "thanh_toan",
+        "column_name": "ma_nhan_vien_thu",
+        "constraint_name": "fk_tt_02",
+        "ref_table": "nhan_vien",
+        "ref_column": "ma_nhan_vien"
+      },
+      {
+        "table_name": "thanh_toan",
+        "column_name": "ma_bao_hiem_benh_nhan",
+        "constraint_name": "fk_tt_03",
+        "ref_table": "bao_hiem_benh_nhan",
+        "ref_column": "ma_bao_hiem_benh_nhan"
+      }
+    ]
+  },
+  {
+    "table_name": "thuoc",
+    "table_comment": "Danh mục thuốc và tồn kho",
+    "aliases": [
+      "thuốc",
+      "dược phẩm",
+      "tồn kho thuốc",
+      "thuốc còn tồn",
+      "thuốc tồn kho thấp",
+      "tồn kho dưới ngưỡng",
+      "cảnh báo tồn kho"
+    ],
+    "primary_key": [
+      "ma_thuoc"
+    ],
+    "columns": [
+      {
+        "column_name": "ma_thuoc",
+        "column_type": "varchar(12)",
+        "column_comment": "",
+        "aliases": [
+          "mã thuốc",
+          "số thứ tự thuốc",
+          "stt thuốc",
+          "id thuốc"
+        ]
+      },
+      {
+        "column_name": "ten_thuoc",
+        "column_type": "varchar(180)",
+        "column_comment": "",
+        "aliases": [
+          "tên thuốc"
+        ]
+      },
+      {
+        "column_name": "hoat_chat",
+        "column_type": "varchar(180)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "dang_bao_che",
+        "column_type": "varchar(80)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "don_vi_tinh",
+        "column_type": "varchar(40)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "don_gia",
+        "column_type": "decimal(15,2)",
+        "column_comment": "",
+        "aliases": []
+      },
+      {
+        "column_name": "so_luong_ton",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": [
+          "tồn kho",
+          "còn tồn",
+          "số lượng tồn"
+        ]
+      },
+      {
+        "column_name": "nguong_canh_bao_ton",
+        "column_type": "int",
+        "column_comment": "",
+        "aliases": [
+          "ngưỡng cảnh báo tồn",
+          "ngưỡng tồn kho",
+          "mức cảnh báo"
+        ]
+      },
+      {
+        "column_name": "trang_thai",
+        "column_type": "varchar(30)",
+        "column_comment": "",
+        "aliases": [
+          "trạng thái",
+          "tình trạng"
+        ]
+      },
+      {
+        "column_name": "ghi_chu",
+        "column_type": "varchar(255)",
+        "column_comment": "",
+        "aliases": []
+      }
+    ],
+    "foreign_keys": []
+  }
+]

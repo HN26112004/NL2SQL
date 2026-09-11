@@ -1,0 +1,40 @@
+{
+  "note": "Các nút tra cứu nhanh dành cho bệnh nhân đã đăng nhập. question là câu hỏi đưa vào pipeline NL2SQL, không phải SQL cố định.",
+  "actions": [
+    {
+      "key": "my_profile",
+      "label": "Thông tin của tôi",
+      "question": "Cho tôi xem thông tin cá nhân của tôi"
+    },
+    {
+      "key": "my_appointments",
+      "label": "Lịch hẹn của tôi",
+      "question": "Cho tôi xem lịch hẹn khám của tôi"
+    },
+    {
+      "key": "my_examinations",
+      "label": "Phiếu khám của tôi",
+      "question": "Cho tôi xem các phiếu khám của tôi"
+    },
+    {
+      "key": "my_prescriptions",
+      "label": "Đơn thuốc của tôi",
+      "question": "Cho tôi xem các đơn thuốc của tôi"
+    },
+    {
+      "key": "my_lab_results",
+      "label": "Kết quả xét nghiệm",
+      "question": "Cho tôi xem kết quả xét nghiệm của tôi"
+    },
+    {
+      "key": "my_bills",
+      "label": "Viện phí của tôi",
+      "question": "Tôi còn nợ viện phí không?"
+    },
+    {
+      "key": "my_insurance",
+      "label": "Bảo hiểm của tôi",
+      "question": "Cho tôi xem thông tin bảo hiểm của tôi"
+    }
+  ]
+}

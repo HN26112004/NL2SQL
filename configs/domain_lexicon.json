@@ -1,0 +1,524 @@
+{
+  "domain": "hospital_internal_lookup",
+  "table_aliases": {
+    "benh_nhan": [
+      "bệnh nhân",
+      "người bệnh",
+      "hồ sơ bệnh nhân",
+      "người khám",
+      "BN"
+    ],
+    "bac_si": [
+      "bác sĩ",
+      "bác sỹ",
+      "bs",
+      "y bác sĩ"
+    ],
+    "nhan_vien": [
+      "nhân viên",
+      "lễ tân",
+      "điều dưỡng",
+      "kế toán",
+      "thu ngân"
+    ],
+    "lich_hen_kham": [
+      "lịch hẹn",
+      "lịch khám",
+      "đặt lịch",
+      "cuộc hẹn",
+      "kênh đặt lịch",
+      "người đặt lịch",
+      "đặt lịch qua"
+    ],
+    "phieu_kham": [
+      "phiếu khám",
+      "lượt khám",
+      "ca khám",
+      "hồ sơ khám"
+    ],
+    "sinh_hieu": [
+      "sinh hiệu",
+      "mạch",
+      "huyết áp",
+      "nhiệt độ",
+      "spo2",
+      "bmi",
+      "huyết áp cao",
+      "huyết áp thấp",
+      "bmi cao",
+      "thừa cân",
+      "béo phì"
+    ],
+    "chan_doan": [
+      "chẩn đoán",
+      "bệnh",
+      "kết luận bệnh"
+    ],
+    "dich_vu_y_te": [
+      "dịch vụ",
+      "dịch vụ y tế",
+      "xét nghiệm",
+      "siêu âm",
+      "chụp x quang",
+      "danh mục dịch vụ",
+      "bảng giá dịch vụ",
+      "dịch vụ không bảo hiểm",
+      "dịch vụ không được bảo hiểm"
+    ],
+    "chi_dinh_dich_vu": [
+      "chỉ định",
+      "chỉ định dịch vụ",
+      "dịch vụ đã chỉ định"
+    ],
+    "ket_qua_xet_nghiem": [
+      "kết quả xét nghiệm",
+      "kết quả cận lâm sàng",
+      "xét nghiệm"
+    ],
+    "thuoc": [
+      "thuốc",
+      "dược phẩm",
+      "tồn kho thuốc",
+      "thuốc còn tồn",
+      "thuốc tồn kho thấp",
+      "tồn kho dưới ngưỡng",
+      "cảnh báo tồn kho"
+    ],
+    "don_thuoc": [
+      "đơn thuốc",
+      "toa thuốc"
+    ],
+    "chi_tiet_don_thuoc": [
+      "chi tiết đơn thuốc",
+      "thuốc được kê"
+    ],
+    "hoa_don": [
+      "hóa đơn",
+      "viện phí",
+      "chi phí",
+      "công nợ",
+      "còn nợ",
+      "doanh thu",
+      "nợ viện phí",
+      "còn nợ viện phí",
+      "bảo hiểm từ chối",
+      "bảo hiểm duyệt",
+      "bảo hiểm đã thanh toán",
+      "bệnh nhân còn nợ"
+    ],
+    "chi_tiet_hoa_don": [
+      "chi tiết hóa đơn",
+      "dòng hóa đơn",
+      "dịch vụ phát sinh",
+      "dòng phí",
+      "mục phí",
+      "khoản phí",
+      "dịch vụ đã phát sinh",
+      "thuốc trong hóa đơn"
+    ],
+    "thanh_toan": [
+      "thanh toán",
+      "đã trả",
+      "đã thanh toán",
+      "thu tiền",
+      "bệnh nhân trả",
+      "bảo hiểm trả",
+      "giao dịch thanh toán",
+      "phương thức thanh toán",
+      "tiền đã thu"
+    ],
+    "cong_ty_bao_hiem": [
+      "công ty bảo hiểm",
+      "đơn vị bảo hiểm",
+      "bảo hiểm"
+    ],
+    "bao_hiem_benh_nhan": [
+      "bảo hiểm bệnh nhân",
+      "thẻ bảo hiểm",
+      "bảo hiểm còn hiệu lực"
+    ],
+    "phong_kham": [
+      "phòng khám",
+      "phong kham",
+      "phòng khám bệnh",
+      "phòng hẹn khám"
+    ]
+  },
+  "column_aliases": {
+    "ho_ten": [
+      "họ tên",
+      "tên",
+      "tên đầy đủ"
+    ],
+    "gioi_tinh": [
+      "giới tính",
+      "nam nữ"
+    ],
+    "ngay_sinh": [
+      "ngày sinh",
+      "năm sinh",
+      "tuổi"
+    ],
+    "so_dien_thoai": [
+      "số điện thoại",
+      "sđt",
+      "điện thoại"
+    ],
+    "so_cccd": [
+      "căn cước",
+      "cccd",
+      "cmnd"
+    ],
+    "dia_chi_chi_tiet": [
+      "địa chỉ chi tiết",
+      "số nhà",
+      "ngõ",
+      "tổ dân phố",
+      "nơi ở"
+    ],
+    "phuong_xa": [
+      "phường",
+      "xã",
+      "phường xã"
+    ],
+    "tinh_thanh": [
+      "tỉnh",
+      "thành phố",
+      "tỉnh thành",
+      "địa phương"
+    ],
+    "kenh_dat_lich": [
+      "kênh đặt lịch",
+      "cách đặt lịch",
+      "đặt qua",
+      "zalo",
+      "điện thoại",
+      "website",
+      "trực tiếp"
+    ],
+    "nguoi_dat_lich": [
+      "người đặt lịch",
+      "ai đặt lịch"
+    ],
+    "trang_thai": [
+      "trạng thái",
+      "tình trạng"
+    ],
+    "tong_tien": [
+      "tổng tiền",
+      "tổng chi phí",
+      "tổng viện phí"
+    ],
+    "tien_bao_hiem_duyet": [
+      "bảo hiểm duyệt",
+      "được bảo hiểm chi trả"
+    ],
+    "tien_bao_hiem_da_thanh_toan": [
+      "bảo hiểm đã trả",
+      "bảo hiểm thanh toán"
+    ],
+    "tien_benh_nhan_phai_tra": [
+      "bệnh nhân phải trả",
+      "người bệnh phải trả"
+    ],
+    "tien_benh_nhan_da_tra": [
+      "bệnh nhân đã trả",
+      "người bệnh đã trả"
+    ],
+    "so_tien_con_lai": [
+      "còn lại",
+      "còn nợ",
+      "chưa trả",
+      "nợ viện phí"
+    ],
+    "ly_do_tu_choi_bao_hiem": [
+      "lý do từ chối bảo hiểm",
+      "vì sao không được bảo hiểm chi trả"
+    ],
+    "so_luong_ton": [
+      "tồn kho",
+      "còn tồn",
+      "số lượng tồn"
+    ],
+    "ma_benh_nhan": [
+      "mã bệnh nhân",
+      "mã người bệnh",
+      "id bệnh nhân"
+    ],
+    "ma_thuoc": [
+      "mã thuốc",
+      "số thứ tự thuốc",
+      "stt thuốc",
+      "id thuốc"
+    ],
+    "ten_thuoc": [
+      "tên thuốc"
+    ],
+    "nguong_canh_bao_ton": [
+      "ngưỡng cảnh báo tồn",
+      "ngưỡng tồn kho",
+      "mức cảnh báo"
+    ],
+    "ma_dich_vu": [
+      "mã dịch vụ",
+      "số thứ tự dịch vụ",
+      "stt dịch vụ"
+    ],
+    "ten_dich_vu": [
+      "tên dịch vụ"
+    ],
+    "co_bao_hiem": [
+      "có bảo hiểm",
+      "được bảo hiểm",
+      "bảo hiểm chi trả theo danh mục"
+    ],
+    "duoc_bao_hiem_chi_tra": [
+      "được bảo hiểm chi trả",
+      "không được bảo hiểm chi trả",
+      "bảo hiểm chi trả dòng phí"
+    ],
+    "tien_bao_hiem_du_kien": [
+      "bảo hiểm dự kiến",
+      "tiền bảo hiểm dự kiến"
+    ],
+    "tien_bao_hiem_tu_choi": [
+      "bảo hiểm từ chối",
+      "tiền bảo hiểm từ chối",
+      "không được bảo hiểm duyệt"
+    ],
+    "trang_thai_bao_hiem": [
+      "trạng thái bảo hiểm"
+    ],
+    "trang_thai_thanh_toan": [
+      "trạng thái thanh toán"
+    ],
+    "ngay_lap_hoa_don": [
+      "ngày lập hóa đơn",
+      "ngày hóa đơn"
+    ],
+    "ngay_gio_hen": [
+      "ngày giờ hẹn",
+      "thời gian hẹn",
+      "lịch hẹn ngày"
+    ],
+    "ngay_gio_kham": [
+      "ngày giờ khám",
+      "thời gian khám"
+    ],
+    "huyet_ap_tam_thu": [
+      "huyết áp tâm thu",
+      "tâm thu"
+    ],
+    "huyet_ap_tam_truong": [
+      "huyết áp tâm trương",
+      "tâm trương"
+    ],
+    "bmi": [
+      "bmi",
+      "chỉ số bmi",
+      "chỉ số khối cơ thể"
+    ],
+    "ten_phong_kham": [
+      "tên phòng khám",
+      "phòng khám"
+    ],
+    "ly_do_kham": [
+      "lý do khám",
+      "lý do hẹn",
+      "triệu chứng hẹn khám"
+    ],
+    "nhom_mau": [
+      "nhóm máu",
+      "máu a",
+      "máu b",
+      "máu ab",
+      "máu o"
+    ],
+    "so_phieu_kham": [
+      "số phiếu khám",
+      "số lượt khám",
+      "bao nhiêu phiếu khám"
+    ]
+  },
+  "location_aliases": {
+    "ha_noi": {
+      "terms": [
+        "hà nội",
+        "ha noi"
+      ],
+      "filters": {
+        "tinh_thanh": "Thành phố Hà Nội"
+      }
+    },
+    "thai_binh": {
+      "terms": [
+        "thái bình",
+        "thai binh",
+        "khu vực thái bình"
+      ],
+      "filters": {
+        "tinh_thanh": "Tỉnh Hưng Yên",
+        "phuong_xa_in": [
+          "Phường Thái Bình",
+          "Xã Thái Thụy",
+          "Xã Đông Thụy Anh",
+          "Xã Thụy Anh",
+          "Xã Tiền Hải",
+          "Xã Đồng Châu",
+          "Xã Đông Hưng",
+          "Xã Quỳnh Phụ",
+          "Xã Hưng Hà",
+          "Xã Kiến Xương"
+        ]
+      }
+    },
+    "hai_phong": {
+      "terms": [
+        "hải phòng",
+        "hai phong"
+      ],
+      "filters": {
+        "tinh_thanh": "Thành phố Hải Phòng"
+      }
+    },
+    "bac_ninh": {
+      "terms": [
+        "bắc ninh",
+        "bac ninh"
+      ],
+      "filters": {
+        "tinh_thanh": "Tỉnh Bắc Ninh"
+      }
+    }
+  },
+  "metric_aliases": {
+    "count": [
+      "bao nhiêu",
+      "số lượng",
+      "đếm",
+      "count",
+      "thống kê số"
+    ],
+    "sum_revenue": [
+      "tổng doanh thu",
+      "tổng viện phí",
+      "tổng tiền",
+      "doanh thu"
+    ],
+    "unpaid": [
+      "chưa thanh toán",
+      "còn nợ",
+      "nợ viện phí",
+      "còn lại"
+    ],
+    "insurance_denied": [
+      "bảo hiểm không chi trả",
+      "từ chối chi trả",
+      "không được bảo hiểm chi trả"
+    ],
+    "low_stock": [
+      "tồn kho dưới",
+      "sắp hết thuốc",
+      "còn dưới"
+    ]
+  },
+  "business_terms": {
+    "patient_debt": [
+      "còn nợ viện phí",
+      "nợ viện phí",
+      "chưa thanh toán hết",
+      "chưa trả hết",
+      "còn nợ"
+    ],
+    "low_drug_stock": [
+      "thuốc còn tồn dưới",
+      "tồn kho dưới",
+      "tồn kho thấp",
+      "sắp hết thuốc",
+      "còn tồn dưới"
+    ],
+    "uncovered_service_catalog": [
+      "dịch vụ không được bảo hiểm chi trả",
+      "dịch vụ không có bảo hiểm",
+      "dịch vụ không bảo hiểm",
+      "dịch vụ bảo hiểm không chi trả"
+    ],
+    "uncovered_billed_item": [
+      "dịch vụ phát sinh không được bảo hiểm chi trả",
+      "dòng phí không được bảo hiểm chi trả",
+      "khoản phí không được bảo hiểm chi trả"
+    ],
+    "insurance_denied": [
+      "bảo hiểm từ chối",
+      "bị bảo hiểm từ chối",
+      "lý do từ chối bảo hiểm"
+    ],
+    "appointment_channel": [
+      "kênh đặt lịch",
+      "đặt qua",
+      "đặt lịch qua"
+    ],
+    "appointment_booker": [
+      "người đặt lịch",
+      "ai đặt lịch"
+    ],
+    "thai_binh_current": [
+      "thái bình",
+      "thai binh",
+      "khu vực thái bình"
+    ]
+  },
+  "output_rules": {
+    "thuoc": [
+      "ma_thuoc",
+      "ten_thuoc",
+      "so_luong_ton",
+      "nguong_canh_bao_ton"
+    ],
+    "dich_vu_y_te": [
+      "ma_dich_vu",
+      "ten_dich_vu",
+      "nhom_dich_vu",
+      "don_gia",
+      "co_bao_hiem"
+    ],
+    "benh_nhan": [
+      "ma_benh_nhan",
+      "ho_ten",
+      "gioi_tinh",
+      "ngay_sinh",
+      "so_dien_thoai",
+      "phuong_xa",
+      "tinh_thanh"
+    ],
+    "hoa_don": [
+      "ma_hoa_don",
+      "tong_tien",
+      "tien_benh_nhan_phai_tra",
+      "tien_benh_nhan_da_tra",
+      "so_tien_con_lai",
+      "trang_thai_thanh_toan"
+    ],
+    "bac_si": [
+      "ma_bac_si",
+      "ho_ten",
+      "gioi_tinh",
+      "ngay_sinh",
+      "so_dien_thoai",
+      "hoc_vi",
+      "hoc_ham",
+      "so_nam_kinh_nghiem",
+      "trang_thai"
+    ],
+    "lich_hen_kham": [
+      "ma_lich_hen",
+      "ten_benh_nhan",
+      "ten_bac_si",
+      "ten_phong_kham",
+      "ngay_gio_hen",
+      "ly_do_kham",
+      "kenh_dat_lich",
+      "trang_thai"
+    ]
+  }
+}

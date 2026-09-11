@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "domain": "hospital_nl2sql",
+  "description": "Planner hiện dùng QuerySpec deterministic để tạo intent, hint_tables, required_outputs, notes và safe_sql khi rule đủ chắc chắn.",
+  "principles": [
+    "Câu rõ nghiệp vụ thì dùng safe_sql để giảm lỗi LLM.",
+    "Câu chưa đủ chắc chắn thì chỉ tạo hint/query_spec và để Ollama sinh SQL.",
+    "Không tự thêm JOIN bệnh nhân cho câu danh mục độc lập.",
+    "Không dùng Milvus/embedding/vector search trong bản hiện tại."
+  ]
+}

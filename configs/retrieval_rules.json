@@ -1,0 +1,16 @@
+{
+  "base_tables": ["benh_nhan"],
+  "max_extra_tables_for_llm": 4,
+  "table_priority": [
+    "benh_nhan", "hoa_don", "phieu_kham", "lich_hen_kham", "dich_vu_y_te", "thuoc", "sinh_hieu", "chan_doan", "thanh_toan", "bao_hiem_benh_nhan", "cong_ty_bao_hiem", "bac_si"
+  ],
+  "domain_query_expansions": [
+    {"match_terms": ["lịch khám", "lịch hẹn", "đặt lịch"], "expand_terms": ["lich_hen_kham", "benh_nhan", "bac_si", "phong_kham"]},
+    {"match_terms": ["chưa thanh toán", "còn nợ", "nợ viện phí"], "expand_terms": ["hoa_don", "benh_nhan"]},
+    {"match_terms": ["bảo hiểm", "chi trả", "từ chối"], "expand_terms": ["hoa_don", "bao_hiem_benh_nhan", "cong_ty_bao_hiem"]},
+    {"match_terms": ["thuốc", "tồn kho"], "expand_terms": ["thuoc"]},
+    {"match_terms": ["chẩn đoán", "bệnh"], "expand_terms": ["chan_doan", "phieu_kham", "benh_nhan"]},
+    {"match_terms": ["xét nghiệm", "kết quả"], "expand_terms": ["ket_qua_xet_nghiem", "chi_dinh_dich_vu", "dich_vu_y_te"]},
+    {"match_terms": ["bmi", "huyết áp", "sinh hiệu"], "expand_terms": ["sinh_hieu", "phieu_kham", "benh_nhan"]}
+  ]
+}

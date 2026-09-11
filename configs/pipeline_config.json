@@ -1,0 +1,10 @@
+{
+  "use_llm_for_rewrite": false,
+  "use_llm_for_sql_generation": true,
+  "enable_sql_repair": true,
+  "default_limit": 100,
+  "sql_default_limit": 100,
+  "max_scope_tables": 10,
+  "max_extra_tables_for_llm": 4,
+  "allow_dml": false
+}

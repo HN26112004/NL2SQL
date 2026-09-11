@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "domain": "hospital_nl2sql",
+  "filters": [
+    {
+      "id": "patient_debt",
+      "label": "bệnh nhân còn nợ viện phí",
+      "match_any": ["còn nợ viện phí", "nợ viện phí", "còn nợ", "chưa thanh toán hết", "chưa trả hết"],
+      "match_all": [],
+      "exclude_any": ["bảo hiểm còn nợ"],
+      "tables": ["benh_nhan", "hoa_don"],
+      "columns": ["hoa_don.so_tien_con_lai", "hoa_don.tien_benh_nhan_phai_tra", "hoa_don.tien_benh_nhan_da_tra"],
+      "condition": "hoa_don.so_tien_con_lai > 0",
+      "note": "Còn nợ viện phí = so_tien_con_lai > 0."
+    },
+    {
+      "id": "low_drug_stock",
+      "label": "thuốc tồn kho dưới ngưỡng số lượng",
+      "match_any": ["tồn kho dưới", "còn tồn dưới", "số lượng tồn dưới", "thuốc tồn kho thấp", "sắp hết thuốc"],
+      "match_all": ["thuốc"],
+      "tables": ["thuoc"],
+      "columns": ["thuoc.so_luong_ton", "thuoc.nguong_canh_bao_ton"],
+      "condition": "thuoc.so_luong_ton < <number_from_question>",
+      "note": "Nếu câu hỏi có số X, lọc so_luong_ton < X."
+    },
+    {
+      "id": "drug_below_warning_threshold",
+      "label": "thuốc dưới ngưỡng cảnh báo tồn kho",
+      "match_any": ["dưới ngưỡng cảnh báo", "thấp hơn ngưỡng cảnh báo", "cảnh báo tồn kho"],
+      "match_all": ["thuốc"],
+      "tables": ["thuoc"],
+      "columns": ["thuoc.so_luong_ton", "thuoc.nguong_canh_bao_ton"],
+      "condition": "thuoc.so_luong_ton <= thuoc.nguong_canh_bao_ton",
+      "note": "Dùng so_luong_ton <= nguong_canh_bao_ton."
+    },
+    {
+      "id": "uncovered_service_catalog",
+      "label": "dịch vụ danh mục không được bảo hiểm chi trả",
+      "match_any": ["dịch vụ không được bảo hiểm", "dịch vụ không có bảo hiểm", "dịch vụ không bảo hiểm", "dịch vụ nào không được bảo hiểm chi trả", "bảo hiểm không chi trả dịch vụ"],
+      "match_all": ["dịch vụ"],
+      "exclude_any": ["phát sinh", "hóa đơn", "dòng phí", "khoản phí", "bệnh nhân", "đã sử dụng", "đã làm"],
+      "tables": ["dich_vu_y_te"],
+      "columns": ["dich_vu_y_te.co_bao_hiem"],
+      "condition": "dich_vu_y_te.co_bao_hiem = 0",
+      "note": "Câu hỏi danh mục dịch vụ: không JOIN hóa đơn, tránh lặp."
+    },
+    {
+      "id": "uncovered_billed_item",
+      "label": "dòng phí phát sinh không được bảo hiểm chi trả",
+      "match_any": ["dịch vụ phát sinh không được bảo hiểm", "dòng phí không được bảo hiểm", "khoản phí không được bảo hiểm", "dịch vụ đã sử dụng không được bảo hiểm", "mục phí không được bảo hiểm"],
+      "match_all": [],
+      "tables": ["benh_nhan", "hoa_don", "chi_tiet_hoa_don", "dich_vu_y_te"],
+      "columns": ["chi_tiet_hoa_don.duoc_bao_hiem_chi_tra", "chi_tiet_hoa_don.thanh_tien"],
+      "condition": "chi_tiet_hoa_don.duoc_bao_hiem_chi_tra = 0",
+      "note": "Dòng phí phát sinh: dùng chi_tiet_hoa_don và DISTINCT/GROUP BY khi liệt kê dịch vụ."
+    },
+    {
+      "id": "insurance_denied",
+      "label": "bảo hiểm từ chối chi trả",
+      "match_any": ["bảo hiểm từ chối", "bị từ chối bảo hiểm", "lý do từ chối bảo hiểm", "không được bảo hiểm duyệt"],
+      "match_all": ["bảo hiểm"],
+      "tables": ["benh_nhan", "hoa_don"],
+      "columns": ["hoa_don.tien_bao_hiem_tu_choi", "hoa_don.ly_do_tu_choi_bao_hiem", "hoa_don.trang_thai_bao_hiem"],
+      "condition": "hoa_don.tien_bao_hiem_tu_choi > 0 OR hoa_don.ly_do_tu_choi_bao_hiem IS NOT NULL",
+      "note": "Không nhầm tiền bảo hiểm từ chối với tiền bảo hiểm đã thanh toán."
+    },
+    {
+      "id": "thai_binh_current_location",
+      "label": "bệnh nhân khu vực Thái Bình theo mapping hiện hành",
+      "match_any": ["thái bình", "thai binh", "khu vực thái bình"],
+      "match_all": [],
+      "tables": ["benh_nhan"],
+      "columns": ["benh_nhan.tinh_thanh", "benh_nhan.phuong_xa"],
+      "condition": "benh_nhan.tinh_thanh = 'Tỉnh Hưng Yên' AND benh_nhan.phuong_xa IN (<thai_binh_wards>)",
+      "note": "Không lọc tinh_thanh = 'Thái Bình'."
+    },
+    {
+      "id": "appointment_channel",
+      "label": "kênh đặt lịch",
+      "match_any": ["kênh đặt lịch", "đặt lịch qua", "đặt qua"],
+      "match_all": [],
+      "exclude_any": ["người đặt lịch", "ai đặt lịch"],
+      "tables": ["benh_nhan", "lich_hen_kham"],
+      "columns": ["lich_hen_kham.kenh_dat_lich"],
+      "condition": "Use lich_hen_kham.kenh_dat_lich for channel.",
+      "note": "Kênh đặt lịch khác người đặt lịch."
+    },
+    {
+      "id": "appointment_booker",
+      "label": "người đặt lịch",
+      "match_any": ["người đặt lịch", "ai đặt lịch"],
+      "match_all": [],
+      "tables": ["benh_nhan", "lich_hen_kham"],
+      "columns": ["lich_hen_kham.nguoi_dat_lich"],
+      "condition": "Use lich_hen_kham.nguoi_dat_lich for booker.",
+      "note": "Người đặt lịch khác kênh đặt lịch."
+    },
+    {
+      "id": "high_blood_pressure",
+      "label": "huyết áp cao",
+      "match_any": ["huyết áp cao", "tăng huyết áp", "cao huyết áp"],
+      "match_all": [],
+      "tables": ["benh_nhan", "phieu_kham", "sinh_hieu"],
+      "columns": ["sinh_hieu.huyet_ap_tam_thu", "sinh_hieu.huyet_ap_tam_truong"],
+      "condition": "sinh_hieu.huyet_ap_tam_thu >= 140 OR sinh_hieu.huyet_ap_tam_truong >= 90",
+      "note": "Ngưỡng tham khảo: tâm thu >= 140 hoặc tâm trương >= 90."
+    },
+    {
+      "id": "bmi",
+      "label": "BMI/chỉ số khối cơ thể",
+      "match_any": ["bmi", "chỉ số khối cơ thể", "thừa cân", "béo phì", "gầy"],
+      "match_all": [],
+      "tables": ["benh_nhan", "phieu_kham", "sinh_hieu"],
+      "columns": ["sinh_hieu.bmi", "sinh_hieu.chieu_cao_cm", "sinh_hieu.can_nang_kg"],
+      "condition": "Use sinh_hieu.bmi when the question asks BMI.",
+      "note": "BMI đã có sẵn trong sinh_hieu.bmi, không cần tự tính lại nếu không được yêu cầu."
+    }
+  ]
+}
