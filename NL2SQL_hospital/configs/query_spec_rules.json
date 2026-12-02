@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "domain": "hospital_nl2sql",
+  "description": "QuerySpec hiện được suy luận trong core/query_spec_utils.py; file này ghi rõ các nhóm rule đang hỗ trợ để dễ bảo trì.",
+  "supported_rule_groups": [
+    "low_drug_stock",
+    "drug_below_warning_threshold",
+    "uncovered_service_catalog",
+    "uncovered_billed_item",
+    "patient_debt",
+    "insurance_denied",
+    "thai_binh_current_location",
+    "appointment_channel",
+    "appointment_booker",
+    "bmi",
+    "blood_pressure",
+    "billing_metric"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "note": "Các nút tra cứu nhanh theo vai trò. question là câu hỏi tiếng Việt đưa vào pipeline NL2SQL, không phải SQL cố định.",
+  "roles": {
+    "patient": [
+      {
+        "key": "my_profile",
+        "label": "Thông tin của tôi",
+        "question": "Cho tôi xem thông tin cá nhân của tôi"
+      },
+      {
+        "key": "my_appointments",
+        "label": "Lịch hẹn của tôi",
+        "question": "Cho tôi xem lịch hẹn khám của tôi"
+      },
+      {
+        "key": "my_examinations",
+        "label": "Phiếu khám của tôi",
+        "question": "Cho tôi xem các phiếu khám của tôi"
+      },
+      {
+        "key": "my_prescriptions",
+        "label": "Đơn thuốc của tôi",
+        "question": "Cho tôi xem các đơn thuốc của tôi"
+      },
+      {
+        "key": "my_lab_results",
+        "label": "Kết quả xét nghiệm",
+        "question": "Cho tôi xem kết quả xét nghiệm của tôi"
+      },
+      {
+        "key": "my_bills",
+        "label": "Viện phí của tôi",
+        "question": "Tôi còn nợ viện phí không?"
+      },
+      {
+        "key": "my_insurance",
+        "label": "Bảo hiểm của tôi",
+        "question": "Cho tôi xem thông tin bảo hiểm của tôi"
+      }
+    ],
+    "doctor": [
+      {
+        "key": "today_schedule",
+        "label": "Lịch khám hôm nay",
+        "question": "Cho tôi xem lịch khám của tôi hôm nay"
+      },
+      {
+        "key": "my_patients",
+        "label": "Bệnh nhân của tôi",
+        "question": "Liệt kê bệnh nhân tôi đã khám gần đây"
+      },
+      {
+        "key": "my_diagnoses",
+        "label": "Chẩn đoán liên quan",
+        "question": "Cho tôi xem chẩn đoán của các bệnh nhân tôi phụ trách"
+      },
+      {
+        "key": "my_lab_results",
+        "label": "Kết quả xét nghiệm",
+        "question": "Cho tôi xem kết quả xét nghiệm của bệnh nhân tôi phụ trách"
+      },
+      {
+        "key": "my_prescriptions",
+        "label": "Đơn thuốc đã kê",
+        "question": "Cho tôi xem các đơn thuốc tôi đã kê"
+      }
+    ],
+    "front_desk": [
+      {
+        "key": "today_appointments",
+        "label": "Lịch hẹn hôm nay",
+        "question": "Cho tôi xem lịch hẹn khám hôm nay"
+      },
+      {
+        "key": "patient_list",
+        "label": "Danh sách bệnh nhân",
+        "question": "Liệt kê danh sách bệnh nhân"
+      },
+      {
+        "key": "unpaid_invoices",
+        "label": "Hóa đơn còn nợ",
+        "question": "Liệt kê bệnh nhân còn nợ viện phí"
+      },
+      {
+        "key": "insurance",
+        "label": "Bảo hiểm bệnh nhân",
+        "question": "Cho tôi xem thông tin bảo hiểm bệnh nhân"
+      }
+    ],
+    "nurse": [
+      {
+        "key": "today_patients",
+        "label": "Bệnh nhân hôm nay",
+        "question": "Cho tôi xem bệnh nhân có lịch khám hôm nay"
+      },
+      {
+        "key": "vitals",
+        "label": "Sinh hiệu",
+        "question": "Cho tôi xem sinh hiệu bệnh nhân gần đây"
+      },
+      {
+        "key": "exam_forms",
+        "label": "Phiếu khám",
+        "question": "Cho tôi xem các phiếu khám gần đây"
+      },
+      {
+        "key": "disease_catalog",
+        "label": "Danh mục bệnh",
+        "question": "Cho tôi xem danh mục bệnh đang áp dụng"
+      }
+    ],
+    "lab_staff": [
+      {
+        "key": "lab_orders",
+        "label": "Chỉ định xét nghiệm",
+        "question": "Cho tôi xem chỉ định xét nghiệm hôm nay"
+      },
+      {
+        "key": "lab_results",
+        "label": "Kết quả xét nghiệm",
+        "question": "Cho tôi xem kết quả xét nghiệm đã có"
+      },
+      {
+        "key": "lab_services",
+        "label": "Dịch vụ xét nghiệm",
+        "question": "Cho tôi xem các dịch vụ xét nghiệm đang áp dụng"
+      },
+      {
+        "key": "disease_catalog",
+        "label": "Danh mục bệnh",
+        "question": "Cho tôi xem danh mục bệnh đang áp dụng"
+      }
+    ],
+    "pharmacist": [
+      {
+        "key": "low_stock",
+        "label": "Thuốc tồn thấp",
+        "question": "Liệt kê thuốc có số lượng tồn dưới ngưỡng cảnh báo"
+      },
+      {
+        "key": "drug_catalog",
+        "label": "Danh mục thuốc",
+        "question": "Cho tôi xem danh mục thuốc đang dùng"
+      },
+      {
+        "key": "prescriptions",
+        "label": "Đơn thuốc",
+        "question": "Cho tôi xem các đơn thuốc gần đây"
+      },
+      {
+        "key": "disease_catalog",
+        "label": "Danh mục bệnh",
+        "question": "Cho tôi xem danh mục bệnh đang áp dụng"
+      }
+    ]
+  },
+  "aliases": {
+    "receptionist": "front_desk",
+    "cashier": "front_desk"
+  }
+}

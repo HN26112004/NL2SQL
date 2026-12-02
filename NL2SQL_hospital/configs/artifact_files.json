@@ -1,0 +1,20 @@
+{
+  "schema_raw": "artifacts_offline/schema_raw.json",
+  "schema_docs": "artifacts_offline/schema_docs.json",
+  "question": "artifacts_online/question.txt",
+  "user_context": "artifacts_online/user_context.json",
+  "rewritten_question": "artifacts_online/rewritten_question.txt",
+  "query_plan": "artifacts_online/query_plan.json",
+  "query_spec": "artifacts_online/query_spec.json",
+  "advanced_filters": "artifacts_online/advanced_filters.json",
+  "retrieval_context": "artifacts_online/retrieval_context.json",
+  "schema_scope": "artifacts_online/schema_scope.json",
+  "prompt": "artifacts_online/prompt.txt",
+  "sql_raw": "artifacts_online/sql_raw.txt",
+  "sql": "artifacts_online/sql.sql",
+  "generation_attempts": "artifacts_online/generation_attempts.json",
+  "execution_attempts": "artifacts_online/execution_attempts.json",
+  "result_csv": "artifacts_online/result.csv",
+  "answer": "artifacts_online/answer.txt",
+  "run_log_jsonl": "artifacts_online/run_log.jsonl"
+}

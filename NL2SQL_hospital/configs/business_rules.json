@@ -1,0 +1,71 @@
+{
+  "domain": "hospital_nl2sql",
+  "rules": [
+    {
+      "id": "patient_debt",
+      "title": "Bệnh nhân còn nợ viện phí",
+      "meaning": "Một hóa đơn còn nợ khi hoa_don.so_tien_con_lai > 0. Không dùng riêng trang_thai_thanh_toan để kết luận còn nợ.",
+      "tables": ["benh_nhan", "hoa_don"],
+      "condition_sql": "hd.so_tien_con_lai > 0",
+      "required_outputs": ["bn.ma_benh_nhan", "bn.ho_ten", "hd.ma_hoa_don", "hd.tong_tien", "hd.tien_benh_nhan_phai_tra", "hd.tien_benh_nhan_da_tra", "hd.so_tien_con_lai", "hd.trang_thai_thanh_toan"]
+    },
+    {
+      "id": "low_drug_stock",
+      "title": "Thuốc tồn kho thấp theo ngưỡng số lượng trong câu hỏi",
+      "meaning": "Tồn kho thuốc dùng thuoc.so_luong_ton. Nếu câu hỏi nói dưới X thì dùng thuoc.so_luong_ton < X.",
+      "tables": ["thuoc"],
+      "required_outputs": ["thuoc.ma_thuoc", "thuoc.ten_thuoc", "thuoc.so_luong_ton", "thuoc.nguong_canh_bao_ton"]
+    },
+    {
+      "id": "drug_below_warning_threshold",
+      "title": "Thuốc dưới ngưỡng cảnh báo tồn kho",
+      "meaning": "Nếu hỏi dưới ngưỡng cảnh báo thì dùng thuoc.so_luong_ton <= thuoc.nguong_canh_bao_ton.",
+      "tables": ["thuoc"],
+      "required_outputs": ["thuoc.ma_thuoc", "thuoc.ten_thuoc", "thuoc.so_luong_ton", "thuoc.nguong_canh_bao_ton"]
+    },
+    {
+      "id": "uncovered_service_catalog",
+      "title": "Dịch vụ danh mục không có bảo hiểm",
+      "meaning": "Nếu hỏi danh mục dịch vụ nào không được bảo hiểm chi trả thì dùng dich_vu_y_te.co_bao_hiem = 0, không JOIN chi_tiet_hoa_don để tránh lặp.",
+      "tables": ["dich_vu_y_te"],
+      "condition_sql": "dv.co_bao_hiem = 0",
+      "required_outputs": ["dv.ma_dich_vu", "dv.ten_dich_vu", "dv.nhom_dich_vu", "dv.don_gia", "dv.co_bao_hiem"]
+    },
+    {
+      "id": "uncovered_billed_item",
+      "title": "Dòng phí/dịch vụ phát sinh không được bảo hiểm chi trả",
+      "meaning": "Nếu câu hỏi nói phát sinh, hóa đơn, dòng phí, bệnh nhân đã sử dụng thì dùng chi_tiet_hoa_don.duoc_bao_hiem_chi_tra = 0 và DISTINCT/GROUP BY để tránh lặp.",
+      "tables": ["benh_nhan", "hoa_don", "chi_tiet_hoa_don", "dich_vu_y_te"],
+      "condition_sql": "cthd.duoc_bao_hiem_chi_tra = 0",
+      "required_outputs": ["bn.ma_benh_nhan", "bn.ho_ten", "hd.ma_hoa_don", "cthd.ma_chi_tiet_hoa_don", "COALESCE(dv.ten_dich_vu, cthd.mo_ta) AS ten_muc_phi", "cthd.thanh_tien"]
+    },
+    {
+      "id": "insurance_denied",
+      "title": "Bảo hiểm từ chối chi trả",
+      "meaning": "Bảo hiểm từ chối chi trả nên dùng hoa_don.tien_bao_hiem_tu_choi > 0 hoặc ly_do_tu_choi_bao_hiem IS NOT NULL.",
+      "tables": ["benh_nhan", "hoa_don"],
+      "condition_sql": "(hd.tien_bao_hiem_tu_choi > 0 OR hd.ly_do_tu_choi_bao_hiem IS NOT NULL)",
+      "required_outputs": ["bn.ma_benh_nhan", "bn.ho_ten", "hd.ma_hoa_don", "hd.tien_bao_hiem_duyet", "hd.tien_bao_hiem_tu_choi", "hd.ly_do_tu_choi_bao_hiem", "hd.trang_thai_bao_hiem"]
+    },
+    {
+      "id": "thai_binh_current_location",
+      "title": "Thái Bình theo địa giới hiện hành trong dữ liệu mẫu",
+      "meaning": "Trong DB mẫu, các địa bàn Thái Bình cũ được lưu tinh_thanh = 'Tỉnh Hưng Yên' và phuong_xa thuộc danh sách mapping. Không lọc tinh_thanh = 'Thái Bình'.",
+      "tables": ["benh_nhan"],
+      "required_outputs": ["benh_nhan.ma_benh_nhan", "benh_nhan.ho_ten", "benh_nhan.so_dien_thoai", "benh_nhan.phuong_xa", "benh_nhan.tinh_thanh"]
+    },
+    {
+      "id": "appointment_channel_vs_booker",
+      "title": "Kênh đặt lịch khác người đặt lịch",
+      "meaning": "Kênh đặt lịch dùng lich_hen_kham.kenh_dat_lich. Người đặt lịch dùng lich_hen_kham.nguoi_dat_lich. Không nhầm hai cột này.",
+      "tables": ["benh_nhan", "lich_hen_kham"],
+      "required_outputs": ["lhk.ma_lich_hen", "bn.ma_benh_nhan", "bn.ho_ten", "lhk.ngay_gio_hen", "lhk.kenh_dat_lich", "lhk.nguoi_dat_lich"]
+    },
+    {
+      "id": "money_semantics",
+      "title": "Phân biệt các loại tiền trong hóa đơn",
+      "meaning": "tien_bao_hiem_duyet khác tien_bao_hiem_da_thanh_toan; tien_benh_nhan_phai_tra khác tien_benh_nhan_da_tra; bệnh nhân còn nợ là so_tien_con_lai > 0.",
+      "tables": ["hoa_don"]
+    }
+  ]
+}

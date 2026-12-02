@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "dialect": "mysql",
+  "readonly_only": true,
+  "default_limit": 100,
+  "deny_keywords": ["insert", "update", "delete", "drop", "alter", "truncate", "create", "replace", "grant", "revoke", "call", "exec", "execute", "load data", "load_file", "into outfile"],
+  "notes": [
+    "Chỉ cho phép một câu SELECT.",
+    "Không thêm LIMIT cho aggregate đơn dòng nếu không GROUP BY.",
+    "Nếu JOIN bảng chi tiết làm lặp thực thể, dùng DISTINCT hoặc GROUP BY."
+  ]
+}

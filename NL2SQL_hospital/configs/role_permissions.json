@@ -1,0 +1,381 @@
+{
+  "roles": {
+    "admin": {
+      "label": "Quản trị viên",
+      "description": "Toàn quyền đọc dữ liệu phục vụ quản trị và kiểm thử hệ thống.",
+      "allowed_tables": [
+        "*"
+      ],
+      "row_scope": {
+        "enabled": false
+      }
+    },
+    "doctor": {
+      "label": "Bác sĩ",
+      "description": "Tra cứu dữ liệu khám chữa bệnh liên quan đến bác sĩ đăng nhập.",
+      "allowed_tables": [
+        "khoa_phong",
+        "chuyen_khoa",
+        "phong_kham",
+        "bac_si",
+        "benh_nhan",
+        "lich_hen_kham",
+        "phieu_kham",
+        "sinh_hieu",
+        "chan_doan",
+        "danh_muc_benh",
+        "dich_vu_y_te",
+        "chi_dinh_dich_vu",
+        "ket_qua_xet_nghiem",
+        "thuoc",
+        "don_thuoc",
+        "chi_tiet_don_thuoc"
+      ],
+      "row_scope": {
+        "enabled": true,
+        "anchor_required": true,
+        "unrestricted_tables": [
+          "khoa_phong",
+          "chuyen_khoa",
+          "phong_kham",
+          "dich_vu_y_te",
+          "thuoc",
+          "danh_muc_benh"
+        ],
+        "filters": {
+          "bac_si": {
+            "ma_bac_si": "ma_bac_si"
+          },
+          "lich_hen_kham": {
+            "ma_bac_si": "ma_bac_si"
+          },
+          "phieu_kham": {
+            "ma_bac_si": "ma_bac_si"
+          },
+          "chi_dinh_dich_vu": {
+            "ma_bac_si_chi_dinh": "ma_bac_si"
+          },
+          "don_thuoc": {
+            "ma_bac_si_ke_don": "ma_bac_si"
+          }
+        }
+      }
+    },
+    "receptionist": {
+      "label": "Lễ tân/Thu ngân",
+      "description": "Tương thích dữ liệu cũ: ánh xạ nghiệp vụ lễ tân vào nhóm Lễ tân/Thu ngân.",
+      "allowed_tables": [
+        "khoa_phong",
+        "chuyen_khoa",
+        "phong_kham",
+        "bac_si",
+        "benh_nhan",
+        "lich_hen_kham",
+        "phieu_kham",
+        "cong_ty_bao_hiem",
+        "bao_hiem_benh_nhan",
+        "dich_vu_y_te",
+        "thuoc",
+        "hoa_don",
+        "chi_tiet_hoa_don",
+        "thanh_toan",
+        "nhan_vien",
+        "danh_muc_benh"
+      ],
+      "row_scope": {
+        "enabled": false
+      }
+    },
+    "front_desk": {
+      "label": "Lễ tân/Thu ngân",
+      "description": "Tra cứu hồ sơ hành chính, lịch hẹn, viện phí/thanh toán và tạo tài khoản bệnh nhân theo nghiệp vụ bàn tiếp nhận.",
+      "allowed_tables": [
+        "khoa_phong",
+        "chuyen_khoa",
+        "phong_kham",
+        "bac_si",
+        "benh_nhan",
+        "lich_hen_kham",
+        "phieu_kham",
+        "cong_ty_bao_hiem",
+        "bao_hiem_benh_nhan",
+        "dich_vu_y_te",
+        "thuoc",
+        "hoa_don",
+        "chi_tiet_hoa_don",
+        "thanh_toan",
+        "nhan_vien",
+        "danh_muc_benh"
+      ],
+      "row_scope": {
+        "enabled": false
+      }
+    },
+    "nurse": {
+      "label": "Điều dưỡng",
+      "description": "Tra cứu dữ liệu phục vụ hỗ trợ khám bệnh, theo dõi sinh hiệu và thông tin hồ sơ trong phạm vi nghiệp vụ điều dưỡng.",
+      "allowed_tables": [
+        "khoa_phong",
+        "chuyen_khoa",
+        "phong_kham",
+        "bac_si",
+        "benh_nhan",
+        "lich_hen_kham",
+        "phieu_kham",
+        "sinh_hieu",
+        "chan_doan",
+        "danh_muc_benh",
+        "dich_vu_y_te",
+        "chi_dinh_dich_vu",
+        "ket_qua_xet_nghiem"
+      ],
+      "row_scope": {
+        "enabled": false
+      }
+    },
+    "lab_staff": {
+      "label": "Nhân viên xét nghiệm/Cận lâm sàng",
+      "description": "Tra cứu chỉ định dịch vụ, kết quả xét nghiệm và dữ liệu cận lâm sàng liên quan.",
+      "allowed_tables": [
+        "khoa_phong",
+        "phong_kham",
+        "bac_si",
+        "benh_nhan",
+        "phieu_kham",
+        "dich_vu_y_te",
+        "chi_dinh_dich_vu",
+        "ket_qua_xet_nghiem",
+        "danh_muc_benh"
+      ],
+      "row_scope": {
+        "enabled": false
+      },
+      "column_allowlist": {
+        "khoa_phong": [
+          "ma_khoa_phong",
+          "ten_khoa_phong",
+          "loai_khoa_phong",
+          "trang_thai"
+        ],
+        "phong_kham": [
+          "ma_phong_kham",
+          "ten_phong_kham",
+          "ma_khoa_phong",
+          "trang_thai"
+        ],
+        "benh_nhan": [
+          "ma_benh_nhan",
+          "ho_ten"
+        ],
+        "bac_si": [
+          "ma_bac_si",
+          "ho_ten",
+          "ma_chuyen_khoa",
+          "ma_khoa_phong"
+        ],
+        "phieu_kham": [
+          "ma_phieu_kham",
+          "ma_benh_nhan",
+          "ma_bac_si",
+          "ma_phong_kham",
+          "ngay_gio_kham",
+          "trang_thai"
+        ],
+        "dich_vu_y_te": [
+          "ma_dich_vu",
+          "ten_dich_vu",
+          "nhom_dich_vu",
+          "don_gia",
+          "co_bao_hiem",
+          "trang_thai",
+          "ghi_chu"
+        ],
+        "chi_dinh_dich_vu": [
+          "ma_chi_dinh",
+          "ma_phieu_kham",
+          "ma_dich_vu",
+          "ma_bac_si_chi_dinh",
+          "thoi_diem_chi_dinh",
+          "so_luong",
+          "trang_thai",
+          "ghi_chu"
+        ],
+        "ket_qua_xet_nghiem": [
+          "ma_ket_qua",
+          "ma_chi_dinh",
+          "ten_chi_so",
+          "gia_tri",
+          "don_vi",
+          "khoang_tham_chieu",
+          "nhan_xet",
+          "thoi_diem_co_ket_qua"
+        ],
+        "danh_muc_benh": [
+          "ma_benh",
+          "ma_icd10",
+          "ten_benh",
+          "nhom_benh",
+          "mo_ta",
+          "trang_thai"
+        ]
+      }
+    },
+    "pharmacist": {
+      "label": "Dược sĩ",
+      "description": "Tra cứu danh mục thuốc, tồn kho và đơn thuốc.",
+      "allowed_tables": [
+        "bac_si",
+        "benh_nhan",
+        "phieu_kham",
+        "thuoc",
+        "don_thuoc",
+        "chi_tiet_don_thuoc",
+        "danh_muc_benh"
+      ],
+      "row_scope": {
+        "enabled": false
+      },
+      "column_allowlist": {
+        "benh_nhan": [
+          "ma_benh_nhan",
+          "ho_ten"
+        ],
+        "bac_si": [
+          "ma_bac_si",
+          "ho_ten"
+        ],
+        "phieu_kham": [
+          "ma_phieu_kham",
+          "ma_benh_nhan",
+          "ma_bac_si",
+          "ngay_gio_kham",
+          "trang_thai"
+        ],
+        "thuoc": [
+          "ma_thuoc",
+          "ten_thuoc",
+          "hoat_chat",
+          "dang_bao_che",
+          "don_vi_tinh",
+          "don_gia",
+          "so_luong_ton",
+          "nguong_canh_bao_ton",
+          "trang_thai",
+          "ghi_chu"
+        ],
+        "don_thuoc": [
+          "ma_don_thuoc",
+          "ma_phieu_kham",
+          "ma_bac_si_ke_don",
+          "ngay_ke_don",
+          "loi_dan",
+          "trang_thai"
+        ],
+        "chi_tiet_don_thuoc": [
+          "ma_chi_tiet_don_thuoc",
+          "ma_don_thuoc",
+          "ma_thuoc",
+          "so_luong",
+          "lieu_dung",
+          "cach_dung",
+          "so_ngay_dung",
+          "ghi_chu"
+        ],
+        "danh_muc_benh": [
+          "ma_benh",
+          "ma_icd10",
+          "ten_benh",
+          "nhom_benh",
+          "mo_ta",
+          "trang_thai"
+        ]
+      }
+    },
+    "cashier": {
+      "label": "Lễ tân/Thu ngân",
+      "description": "Tương thích dữ liệu cũ: ánh xạ nghiệp vụ thu ngân vào nhóm Lễ tân/Thu ngân.",
+      "allowed_tables": [
+        "khoa_phong",
+        "chuyen_khoa",
+        "phong_kham",
+        "bac_si",
+        "benh_nhan",
+        "lich_hen_kham",
+        "phieu_kham",
+        "cong_ty_bao_hiem",
+        "bao_hiem_benh_nhan",
+        "dich_vu_y_te",
+        "thuoc",
+        "hoa_don",
+        "chi_tiet_hoa_don",
+        "thanh_toan",
+        "nhan_vien",
+        "danh_muc_benh"
+      ],
+      "row_scope": {
+        "enabled": false
+      }
+    },
+    "patient": {
+      "label": "Bệnh nhân",
+      "description": "Chỉ tra cứu thông tin công khai và dữ liệu cá nhân của bệnh nhân đăng nhập.",
+      "allowed_tables": [
+        "khoa_phong",
+        "chuyen_khoa",
+        "phong_kham",
+        "bac_si",
+        "benh_nhan",
+        "cong_ty_bao_hiem",
+        "bao_hiem_benh_nhan",
+        "lich_hen_kham",
+        "phieu_kham",
+        "sinh_hieu",
+        "chan_doan",
+        "dich_vu_y_te",
+        "chi_dinh_dich_vu",
+        "ket_qua_xet_nghiem",
+        "thuoc",
+        "don_thuoc",
+        "chi_tiet_don_thuoc",
+        "hoa_don",
+        "chi_tiet_hoa_don",
+        "thanh_toan"
+      ],
+      "row_scope": {
+        "enabled": true,
+        "anchor_required": true,
+        "unrestricted_tables": [
+          "khoa_phong",
+          "chuyen_khoa",
+          "phong_kham",
+          "bac_si",
+          "cong_ty_bao_hiem",
+          "dich_vu_y_te",
+          "thuoc"
+        ],
+        "filters": {
+          "benh_nhan": {
+            "ma_benh_nhan": "ma_benh_nhan"
+          },
+          "bao_hiem_benh_nhan": {
+            "ma_benh_nhan": "ma_benh_nhan"
+          },
+          "lich_hen_kham": {
+            "ma_benh_nhan": "ma_benh_nhan"
+          },
+          "phieu_kham": {
+            "ma_benh_nhan": "ma_benh_nhan"
+          },
+          "hoa_don": {
+            "ma_benh_nhan": "ma_benh_nhan"
+          }
+        }
+      }
+    }
+  },
+  "global_denied_columns": {
+    "tai_khoan": [
+      "mat_khau"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "dialect": "mysql",
+  "host": "127.0.0.1",
+  "port": 3307,
+  "database": "hospital_nl2sql",
+  "user": "app_user",
+  "password": "app123456",
+  "charset": "utf8mb4"
+}
